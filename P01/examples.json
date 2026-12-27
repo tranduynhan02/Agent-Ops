@@ -1,0 +1,76 @@
+[
+  {
+    "id": "case-01",
+    "input": "Tính năng đăng nhập. AC: Khi email và mật khẩu hợp lệ, người dùng được chuyển đến trang tổng quan.",
+    "output": {
+      "criteria": [
+        {
+          "id": "AC-01",
+          "description": "Khi email và mật khẩu hợp lệ, người dùng được chuyển đến trang tổng quan.",
+          "source_quote": "Khi email và mật khẩu hợp lệ, người dùng được chuyển đến trang tổng quan."
+        }
+      ]
+    }
+  },
+  {
+    "id": "case-02",
+    "input": "Tính năng tìm kiếm. Tiêu chí chấp nhận:\n1. Khi không có kết quả, hiển thị thông báo Không tìm thấy kết quả.\n2. Khi có kết quả, hiển thị tên và giá của từng sản phẩm.",
+    "output": {
+      "criteria": [
+        {
+          "id": "AC-01",
+          "description": "Khi không có kết quả, hiển thị thông báo Không tìm thấy kết quả.",
+          "source_quote": "Khi không có kết quả, hiển thị thông báo Không tìm thấy kết quả."
+        },
+        {
+          "id": "AC-02",
+          "description": "Khi có kết quả, hiển thị tên và giá của từng sản phẩm.",
+          "source_quote": "Khi có kết quả, hiển thị tên và giá của từng sản phẩm."
+        }
+      ]
+    }
+  },
+  {
+    "id": "case-03",
+    "input": "Xây dựng trang quản lý đơn hàng. Đội sản phẩm sẽ bổ sung tiêu chí chấp nhận sau.",
+    "output": {
+      "criteria": []
+    }
+  },
+  {
+    "id": "case-04",
+    "input": "Tính năng đặt lại mật khẩu. AC: Liên kết đặt lại mật khẩu hết hạn sau 15 phút. AC: Nếu liên kết đã hết hạn, hiển thị thông báo Liên kết đã hết hạn.",
+    "output": {
+      "criteria": [
+        {
+          "id": "AC-01",
+          "description": "Liên kết đặt lại mật khẩu hết hạn sau 15 phút.",
+          "source_quote": "Liên kết đặt lại mật khẩu hết hạn sau 15 phút."
+        },
+        {
+          "id": "AC-02",
+          "description": "Nếu liên kết đã hết hạn, hiển thị thông báo Liên kết đã hết hạn.",
+          "source_quote": "Nếu liên kết đã hết hạn, hiển thị thông báo Liên kết đã hết hạn."
+        }
+      ]
+    }
+  },
+  {
+    "id": "case-05",
+    "input": "Tính năng tải tệp. Tiêu chí chấp nhận:\n- Chỉ chấp nhận tệp PDF có dung lượng tối đa 5 MB.\n- Nếu tệp vượt quá 5 MB, hiển thị lỗi Tệp quá lớn và không tải tệp lên.",
+    "output": {
+      "criteria": [
+        {
+          "id": "AC-01",
+          "description": "Chỉ chấp nhận tệp PDF có dung lượng tối đa 5 MB.",
+          "source_quote": "Chỉ chấp nhận tệp PDF có dung lượng tối đa 5 MB."
+        },
+        {
+          "id": "AC-02",
+          "description": "Nếu tệp vượt quá 5 MB, hiển thị lỗi Tệp quá lớn và không tải tệp lên.",
+          "source_quote": "Nếu tệp vượt quá 5 MB, hiển thị lỗi Tệp quá lớn và không tải tệp lên."
+        }
+      ]
+    }
+  }
+]
