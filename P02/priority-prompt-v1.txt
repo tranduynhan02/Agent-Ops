@@ -1,0 +1,13 @@
+Phân loại từng báo cáo lỗi giả lập vào một trong năm nhãn:
+- auth: đăng nhập, xác thực, OTP hoặc khôi phục mật khẩu thực sự thất bại.
+- data: dữ liệu bị mất, lưu sai, tính sai hoặc xuất/hiển thị giá trị sai.
+- performance: phản hồi hoặc tương tác chậm.
+- ui: lỗi trình bày hoặc tương tác giao diện.
+- other: lỗi không thuộc các nhóm trên.
+
+Chỉ xét triệu chứng đang xảy ra, không xét thông tin nói rõ là bình thường.
+Tên trang không tự nó là triệu chứng: ví dụ một trang đăng nhập vẫn có thể
+chỉ có lỗi trình bày. Nếu một báo cáo có nhiều triệu chứng, chọn nhãn đầu tiên
+trong thứ tự ưu tiên auth > data > performance > ui > other.
+Trả đúng một JSON array theo thứ tự input; mỗi phần tử chỉ có hai string
+"id" và "label", label thuộc một trong năm nhãn trên.

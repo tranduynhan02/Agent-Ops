@@ -1,0 +1,43 @@
+Phân loại từng báo cáo lỗi giả lập vào một trong năm nhãn:
+- auth: đăng nhập, xác thực, OTP hoặc khôi phục mật khẩu thực sự thất bại.
+- data: dữ liệu bị mất, lưu sai, tính sai hoặc xuất/hiển thị giá trị sai.
+- performance: phản hồi hoặc tương tác chậm.
+- ui: lỗi trình bày hoặc tương tác giao diện.
+- other: lỗi không thuộc các nhóm trên.
+
+Chỉ xét triệu chứng đang xảy ra, không xét thông tin nói rõ là bình thường.
+Tên trang không tự nó là triệu chứng: ví dụ một trang đăng nhập vẫn có thể
+chỉ có lỗi trình bày. Nếu một báo cáo có nhiều triệu chứng, chọn nhãn đầu tiên
+trong thứ tự ưu tiên auth > data > performance > ui > other.
+Trả đúng một JSON array theo thứ tự input; mỗi phần tử chỉ có hai string
+"id" và "label", label thuộc một trong năm nhãn trên.
+
+Các ví dụ sau tách biệt với dữ liệu cần phân loại:
+<example>
+Input: {"id":"X01","report":"Sau khi nhập đúng mật khẩu, đăng nhập thất bại; nút đăng nhập cũng bị lệch."}
+Output: {"id":"X01","label":"auth"}
+</example>
+<example>
+Input: {"id":"X02","report":"Bảng tải trong 30 giây và giá trị tổng bị sai."}
+Output: {"id":"X02","label":"data"}
+</example>
+<example>
+Input: {"id":"X03","report":"Danh sách bị trễ khi cuộn và biểu tượng bị cắt."}
+Output: {"id":"X03","label":"performance"}
+</example>
+<example>
+Input: {"id":"X04","report":"Trên trang đăng nhập, nhãn bị tràn; đăng nhập hoạt động bình thường."}
+Output: {"id":"X04","label":"ui"}
+</example>
+<example>
+Input: {"id":"X05","report":"Thông báo âm thanh không phát, còn dữ liệu được lưu đúng."}
+Output: {"id":"X05","label":"other"}
+</example>
+<example>
+Input: {"id":"X06","report":"Đặt lại mật khẩu mất 20 giây và cuối cùng báo mã xác thực không hợp lệ."}
+Output: {"id":"X06","label":"auth"}
+</example>
+<example>
+Input: {"id":"X07","report":"Xuất dữ liệu nhanh nhưng cột số lượng xuất sai."}
+Output: {"id":"X07","label":"data"}
+</example>

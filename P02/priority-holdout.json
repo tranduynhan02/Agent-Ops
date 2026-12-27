@@ -1,0 +1,22 @@
+[
+  {"id":"Q01","report":"Đăng nhập bằng mật khẩu đúng bị từ chối, đồng thời biểu tượng bị lệch.","expected":"auth"},
+  {"id":"Q02","report":"Báo cáo mở sau 40 giây và số dư hiển thị sai.","expected":"data"},
+  {"id":"Q03","report":"Danh sách cuộn chậm và chữ trong nút bị cắt.","expected":"performance"},
+  {"id":"Q04","report":"Trang đăng nhập bị tràn chữ; đăng nhập và xác thực đều hoạt động đúng.","expected":"ui"},
+  {"id":"Q05","report":"Sau khi đơn được tạo và lưu đúng, máy in không nhận yêu cầu in.","expected":"other"},
+  {"id":"Q06","report":"Màn hình thanh toán trình bày lệch và tổng tiền lưu lại bị sai.","expected":"data"},
+  {"id":"Q07","report":"Mã OTP hợp lệ bị báo sai và màn hình phản hồi mất 15 giây.","expected":"auth"},
+  {"id":"Q08","report":"Tìm kiếm trả đúng dữ liệu sau 30 giây; giao diện trình bày bình thường.","expected":"performance"},
+  {"id":"Q09","report":"Không phát âm báo khi đồng hồ đếm ngược kết thúc; dữ liệu lưu đúng.","expected":"other"},
+  {"id":"Q10","report":"Số lượng đã lưu là 7 nhưng khi mở lại hiển thị 3.","expected":"data"},
+  {"id":"Q11","report":"Tại trang khôi phục mật khẩu, chữ bị cắt nhưng liên kết khôi phục hoạt động đúng.","expected":"ui"},
+  {"id":"Q12","report":"Liên kết đặt lại mật khẩu vừa được cấp luôn báo hết hạn.","expected":"auth"},
+  {"id":"Q13","report":"Email thông báo không được gửi dù đơn được tạo đúng và nhanh.","expected":"other"},
+  {"id":"Q14","report":"Xuất CSV mất 25 giây; cột giá chứa nhầm giá trị của cột thuế.","expected":"data"},
+  {"id":"Q15","report":"Tab được chọn không có màu phân biệt, các thao tác và dữ liệu đều đúng.","expected":"ui"},
+  {"id":"Q16","report":"Trang đăng nhập mất 20 giây rồi từ chối mật khẩu đúng.","expected":"auth"},
+  {"id":"Q17","report":"Ứng dụng tính 2 cộng 2 thành 5; trang hiển thị không bị lỗi bố cục.","expected":"data"},
+  {"id":"Q18","report":"Điện thoại không rung khi nhận thông báo; đăng nhập và lưu dữ liệu đều bình thường.","expected":"other"},
+  {"id":"Q19","report":"Đồ thị hiển thị đúng số liệu nhưng mất 25 giây và phần chú giải bị lệch.","expected":"performance"},
+  {"id":"Q20","report":"Tài khoản đúng không đăng nhập được; email thông báo vẫn được gửi.","expected":"auth"}
+]

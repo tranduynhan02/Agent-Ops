@@ -1,0 +1,17 @@
+[
+  {"id":"F01","report":"Trên màn hình nhỏ, nút lưu bị che bởi thanh điều hướng.","expected":"ui"},
+  {"id":"F02","report":"Sau khi nhập mã OTP đúng, màn hình báo mã không hợp lệ và không đăng nhập được.","expected":"auth"},
+  {"id":"F03","report":"Báo cáo trả về dữ liệu chính xác nhưng mất 45 giây mới hiển thị.","expected":"performance"},
+  {"id":"F04","report":"Đổi số lượng thành 4 rồi lưu, mở lại đơn hàng thì số lượng trở về 1.","expected":"data"},
+  {"id":"F05","report":"Email xác nhận đơn hàng không được gửi sau khi đơn đã tạo thành công.","expected":"other"},
+  {"id":"F06","report":"Tab đang chọn không có dấu hiệu phân biệt với các tab còn lại.","expected":"ui"},
+  {"id":"F07","report":"Liên kết đặt lại mật khẩu mới cấp luôn báo đã hết hạn.","expected":"auth"},
+  {"id":"F08","report":"Thao tác tìm kiếm mất 20 giây dù chỉ có ba kết quả.","expected":"performance"},
+  {"id":"F09","report":"Xuất CSV thành công nhưng cột số tiền chứa giá trị của cột thuế.","expected":"data"},
+  {"id":"F10","report":"Ứng dụng không phát âm báo khi đồng hồ đếm ngược kết thúc.","expected":"other"},
+  {"id":"F11","report":"Phần chữ của thông báo bị cắt khi người dùng tăng cỡ chữ.","expected":"ui"},
+  {"id":"F12","report":"Người dùng nhập đúng mật khẩu nhưng hệ thống từ chối xác thực.","expected":"auth"},
+  {"id":"F13","report":"Danh sách chỉ có năm dòng nhưng cuộn bị giật và trễ nhiều giây.","expected":"performance"},
+  {"id":"F14","report":"Hồ sơ hiển thị ngày sinh của người dùng khác sau khi cập nhật.","expected":"data"},
+  {"id":"F15","report":"Yêu cầu in không được gửi đến máy in mặc định.","expected":"other"}
+]
