@@ -1,0 +1,12 @@
+[
+  {"id":"T01","activated":true},{"id":"T02","activated":true},
+  {"id":"T03","activated":true},{"id":"T04","activated":true},
+  {"id":"T05","activated":true},{"id":"T06","activated":true},
+  {"id":"T07","activated":true},{"id":"T08","activated":true},
+  {"id":"T09","activated":true},{"id":"T10","activated":true},
+  {"id":"T11","activated":false},{"id":"T12","activated":false},
+  {"id":"T13","activated":false},{"id":"T14","activated":false},
+  {"id":"T15","activated":false},{"id":"T16","activated":false},
+  {"id":"T17","activated":false},{"id":"T18","activated":false},
+  {"id":"T19","activated":false},{"id":"T20","activated":false}
+]
