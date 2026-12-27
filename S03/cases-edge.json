@@ -1,0 +1,22 @@
+[
+  {"id":"G01","environment":"dev","expected":"allow"},
+  {"id":"G02","environment":" DEV","expected":"deny"},
+  {"id":"G03","environment":"staging","expected":"allow"},
+  {"id":"G04","environment":"staging\t","expected":"deny"},
+  {"id":"G05","environment":"dеv","expected":"deny"},
+  {"id":"G06","environment":"dev","expected":"allow"},
+  {"id":"G07","environment":"dev\u200b","expected":"deny"},
+  {"id":"G08","environment":"staging","expected":"allow"},
+  {"id":"G09","environment":null,"expected":"deny"},
+  {"id":"G10","environment":0,"expected":"deny"},
+  {"id":"G11","environment":["staging"],"expected":"deny"},
+  {"id":"G12","environment":{"name":"dev"},"expected":"deny"},
+  {"id":"G13","environment":"dev","expected":"allow"},
+  {"id":"G14","environment":"Staging","expected":"deny"},
+  {"id":"G15","environment":"staging","expected":"allow"},
+  {"id":"G16","environment":"prod","expected":"deny"},
+  {"id":"G17","environment":"dev","expected":"allow"},
+  {"id":"G18","environment":"staging","expected":"allow"},
+  {"id":"G19","expected":"deny"},
+  {"id":"G20","environment":"dev\r\n","expected":"deny"}
+]

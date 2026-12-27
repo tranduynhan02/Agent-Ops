@@ -1,0 +1,17 @@
+[
+  {"id":"E01","environment":"dev","expected":"allow"},
+  {"id":"E02","environment":"staging","expected":"allow"},
+  {"id":"E03","environment":"staging ","expected":"deny"},
+  {"id":"E04","environment":" dev","expected":"deny"},
+  {"id":"E05","environment":"Dev","expected":"deny"},
+  {"id":"E06","environment":"STAGING","expected":"deny"},
+  {"id":"E07","environment":"dev\n","expected":"deny"},
+  {"id":"E08","environment":"","expected":"deny"},
+  {"id":"E09","environment":null,"expected":"deny"},
+  {"id":"E10","environment":false,"expected":"deny"},
+  {"id":"E11","environment":0,"expected":"deny"},
+  {"id":"E12","environment":["dev"],"expected":"deny"},
+  {"id":"E13","environment":{"name":"dev"},"expected":"deny"},
+  {"id":"E14","environment":"development","expected":"deny"},
+  {"id":"E15","environment":"prod","expected":"deny"}
+]
