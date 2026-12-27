@@ -1,0 +1,56 @@
+[
+  {
+    "id": "TC-01",
+    "title": "Giá trị hợp lệ",
+    "input": "5",
+    "expected": "accepted"
+  },
+  {
+    "id": "TC-02",
+    "title": "Giới hạn dưới hợp lệ",
+    "input": "1",
+    "expected": "accepted"
+  },
+  {
+    "id": "TC-03",
+    "title": "Giới hạn trên hợp lệ",
+    "input": "10",
+    "expected": "accepted"
+  },
+  {
+    "id": "TC-04",
+    "title": "Ngay dưới giới hạn",
+    "input": "0",
+    "expected": "rejected"
+  },
+  {
+    "id": "TC-05",
+    "title": "Ngay trên giới hạn",
+    "input": "11",
+    "expected": "rejected"
+  },
+  {
+    "id": "TC-06",
+    "title": "Số âm",
+    "input": "-1",
+    "expected": "rejected"
+  },
+  {
+    "id": "TC-07",
+    "title": "Số không nguyên trong khoảng",
+    "input": "1.5",
+    "expected": "rejected"
+  },
+  {
+    "id": "TC-08",
+    "title": "Giá trị không phải số",
+    "input": "abc",
+    "expected": "rejected"
+  },
+  {
+    "id": "TC-09",
+    "title": "Trường để trống",
+    "input": "Chuỗi rỗng (\"\")",
+    "expected": "rejected"
+  }
+]
