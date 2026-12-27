@@ -53,3 +53,16 @@ Trích xuất các AC rõ ràng trong dữ liệu và trả về JSON theo outpu
 Schema kiểm tra cấu trúc nằm tại [schema.json](schema.json). `source_quote`
 cần được kiểm tra thêm đối chiếu với input; schema một mình không thể bảo đảm
 trích dẫn có trong nguồn hay AC đúng nghĩa.
+
+## Lý do của hợp đồng output
+
+- Một JSON object và đúng trường `criteria` giúp bên nhận phân tích kết quả
+  mà không phải loại bỏ văn bản thừa hay xử lý các trường không mong đợi.
+- `criteria` là array, kể cả khi rỗng, để biểu diễn cả nhiều AC và trường hợp
+  không có AC bằng cùng một kiểu dữ liệu, không phải tự suy đoán AC.
+- Mỗi AC có đúng `id`, `description` và `source_quote` dạng string không rỗng:
+  ID giúp tham chiếu; mô tả thể hiện điều kiện; trích dẫn cho phép kiểm nguồn.
+- ID được đánh số theo thứ tự xuất hiện để dễ đối chiếu; mô tả bằng tiếng Việt
+  và giữ nguyên ý để người review đọc được mà không làm đổi yêu cầu.
+- Trích dẫn là đoạn liên tục, nguyên văn để có thể kiểm tra trực tiếp trong
+  đầu vào thay vì phải tin vào một bản diễn giải.
