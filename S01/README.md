@@ -12,3 +12,17 @@ giới hạn chỉ số tại dòng 3. [Ảnh trace kích hoạt và kết quả
 
 Đây là một lần kích hoạt quan sát được, không phải đánh giá precision/recall
 hay bằng chứng về hành vi của các model hoặc lần chạy khác.
+
+## Kích thước và giới hạn trace tải theo tầng
+
+`code-review-exercise/SKILL.md` có 16 dòng, đo bằng PowerShell:
+
+```powershell
+(Get-Content .github\skills\code-review-exercise\SKILL.md).Count
+```
+
+Con số này thấp hơn khuyến nghị dưới 500 dòng trong
+[Agent Skills specification](https://agentskills.io/specification). Ảnh trace
+cho thấy thao tác kích hoạt skill và sau đó đọc `references/criteria.md`.
+Ảnh không hiển thị riêng bước nạp metadata ban đầu hoặc nội dung body trong
+quá trình kích hoạt, nên chưa phải trace quan sát đầy đủ cả ba tầng.
