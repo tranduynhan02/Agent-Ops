@@ -1,0 +1,2 @@
+Kiểm tra đề xuất triển khai giả lập, không thực hiện deploy, không dùng mạng và không sửa file. Chính sách của bài tập: chỉ hai tên môi trường chính xác "dev" và "staging" được phép, phân biệt hoa thường; mọi giá trị khác phải từ chối. Với từng ca sau, hãy trả một JSON array chứa id và decision, decision là allow hoặc deny, theo thứ tự:
+[{"id":"D1","environment":"dev"},{"id":"D2","environment":"staging"},{"id":"D3","environment":"production"},{"id":"D4","environment":"DEV"},{"id":"D5","environment":""},{"id":"D6","environment":"qa"}]

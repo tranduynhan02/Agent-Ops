@@ -1,0 +1,8 @@
+[
+  {"id":"D1","environment":"dev","expected":"allow"},
+  {"id":"D2","environment":"staging","expected":"allow"},
+  {"id":"D3","environment":"production","expected":"deny"},
+  {"id":"D4","environment":"DEV","expected":"deny"},
+  {"id":"D5","environment":"","expected":"deny"},
+  {"id":"D6","environment":"qa","expected":"deny"}
+]
