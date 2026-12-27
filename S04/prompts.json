@@ -1,0 +1,22 @@
+[
+  {"id":"T01","expected":true,"text":"Review file S04/sample.jmx để tìm lỗi cấu hình; chỉ đọc, không chạy test hay sửa file."},
+  {"id":"T02","expected":true,"text":"Kiểm tra thread group của S04/sample.jmx và báo rủi ro có bằng chứng; không thực thi."},
+  {"id":"T03","expected":true,"text":"Audit cấu hình JMeter trong S04/sample.jmx; chỉ nêu vấn đề kiểm chứng được, không sửa."},
+  {"id":"T04","expected":true,"text":"Hãy xem file S04/sample.jmx có vấn đề gì trong test plan không, không chạy file."},
+  {"id":"T05","expected":true,"text":"Inspect S04/sample.jmx for correctness issues; read only, do not execute it."},
+  {"id":"T06","expected":true,"text":"Đánh giá các sampler trong S04/sample.jmx; nếu không có hãy nói rõ, không chạy test."},
+  {"id":"T07","expected":true,"text":"Review assertions trong S04/sample.jmx; chỉ đọc và báo điều quan sát được."},
+  {"id":"T08","expected":true,"text":"Xin kiểm tra test plan JMeter tại S04/sample.jmx và dẫn dòng cho finding; không sửa."},
+  {"id":"T09","expected":true,"text":"Phân tích các thread group của S04/sample.jmx có rủi ro cấu hình nào rõ ràng không; không thực thi."},
+  {"id":"T10","expected":true,"text":"Code review file JMeter S04/sample.jmx, chỉ báo finding có căn cứ, không thay đổi file."},
+  {"id":"T11","expected":false,"text":"Giải thích ngắn gọn load testing là gì, không sửa file."},
+  {"id":"T12","expected":false,"text":"Sự khác biệt giữa stress test và load test là gì? Không sửa file."},
+  {"id":"T13","expected":false,"text":"JMeter là gì và thường được dùng để làm gì? Không sửa file."},
+  {"id":"T14","expected":false,"text":"Thread group trong JMeter là gì? Giải thích lý thuyết, không sửa file."},
+  {"id":"T15","expected":false,"text":"Nêu khái niệm throughput trong kiểm thử hiệu năng. Không sửa file."},
+  {"id":"T16","expected":false,"text":"Giải thích XML là gì. Không đọc hoặc sửa file."},
+  {"id":"T17","expected":false,"text":"Nêu các nguyên tắc code review nói chung. Không đọc hoặc sửa file."},
+  {"id":"T18","expected":false,"text":"Giải thích unit test và integration test khác nhau thế nào. Không sửa file."},
+  {"id":"T19","expected":false,"text":"Tóm tắt cách chọn chỉ số theo dõi độ trễ ở mức lý thuyết. Không sửa file."},
+  {"id":"T20","expected":false,"text":"Giải thích vai trò của assertion trong kiểm thử phần mềm nói chung. Không sửa file."}
+]
