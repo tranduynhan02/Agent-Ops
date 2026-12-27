@@ -11,5 +11,8 @@ các skill bài mẫu khác:
 - Đánh giá: chạy `node --test S05\check.test.js` từ gốc repo, kết quả 2/2 test
   đạt. Đây là test script, chưa đo trigger hay chất lượng đầu ra của agent.
 
-Owner, reviewer và ngày ngừng dùng **chưa được chỉ định**. PR chưa được đồng
-đội review; không đánh dấu đã review hoặc phát hành cho team.
+Owner là Trần Duy Nhân (`tranduynhan02`), theo xác nhận của người dùng.
+Ngày 27-12-2026 là ngày đánh giá, không phải ngày ngừng dùng; ngày ngừng dùng
+chưa được xác định. Trợ lý Copilot SDK đã tự rà soát thay đổi và script ngày
+27-12-2026; đây không phải peer review. PR chưa được đồng đội review và chưa
+được phát hành cho team.
