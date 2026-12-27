@@ -1,0 +1,12 @@
+{
+  "name": "aim-p03-validator",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "validate": "node validate.js",
+    "test": "node --test validate.test.js"
+  },
+  "dependencies": {
+    "ajv": "8.21.0"
+  }
+}
