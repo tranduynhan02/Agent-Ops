@@ -56,3 +56,70 @@ Chạy lệnh từ thư mục gốc repository. Kết quả kiểm tra trong phi
 **5/5 output hợp lệ**, ID đúng thứ tự và mọi trích dẫn xuất hiện nguyên văn
 trong input. Kiểm tra này không thay thế review tính đầy đủ và đúng nghĩa của
 các AC.
+
+## Ví dụ kiểm soát trước downstream
+
+[validated-output.js](validated-output.js) cung cấp một ví dụ tích hợp: parse
+và kiểm tra schema, khoảng số ID từ 1 tới số AC, thứ tự ID và trích dẫn trước
+khi gọi consumer. Các lỗi được
+chuyển tới bên gọi; consumer không được gọi nếu kiểm tra thất bại. Kiểm thử
+không gọi model và không chứng minh mọi hệ thống downstream đều dùng wrapper.
+Kiểm tra trích dẫn và cấu trúc cũng không xác định được AC có đầy đủ hoặc có
+đúng ngữ nghĩa hay không.
+
+Sau khi cài dependencies theo hướng dẫn của P03, chạy từ gốc repository:
+
+```powershell
+node --test P01\validated-output.test.js
+```
+
+Ví dụ này dùng phiên bản AJV được khai báo tại `P03/package.json`.
+
+## Template thử nghiệm v2
+
+[Prompt v2](prompt-v2.txt) nêu người đọc, mục đích, quy tắc độ dài theo số AC,
+cách xử lý dữ liệu thiếu và lý do ràng buộc; dữ liệu dài đứng trước hợp đồng
+output và nhiệm vụ. [template.js](template.js) yêu cầu đúng biến đầu vào,
+escape thực thể XML, và ghi ID, version, SHA-256 của template trước mỗi lần
+gọi hàm `send` qua wrapper. Nếu ghi log thất bại, wrapper không gọi `send`.
+Log không chứa nội dung yêu cầu. Chạy:
+
+```powershell
+node --test P01\template.test.js P01\validated-output.test.js P01\pipeline.test.js
+```
+
+[pipeline.js](pipeline.js) kết hợp template và kiểm tra output trước consumer.
+Đây là pipeline và kiểm thử với hàm gửi giả lập, chưa tích hợp API model hay
+chứng minh các lời gọi ngoài pipeline đều được log và validate. Thứ tự phần
+ổn định giúp tạo prefix có thể tái sử dụng, nhưng bài chưa đo hoặc chứng minh
+cache hit.
+
+## Đo output và tỷ lệ không trích xuất
+
+Ngày 27-12-2026, gửi prompt v2 và từng input trong `examples.json` tới năm
+phiên Copilot Fusion · Standard riêng biệt, không gửi output mẫu làm đáp án.
+[Kết quả và link phiên](measured-v2.json) là output thực tế; đây là năm ca
+giả lập nhỏ đã biết trước, không phải holdout độc lập. Các lần gọi thực hiện
+qua giao diện web, không đi qua `template.js`.
+Ảnh output: [case-01](case-01-v2.png), [case-02](case-02-v2.png),
+[case-03](case-03-v2.png), [case-04](case-04-v2.png), [case-05](case-05-v2.png).
+
+Chạy `node P01\measure-v2.js` để validate schema, ID, trích dẫn trong input,
+rồi so danh sách trích dẫn chính xác theo thứ tự với output mẫu:
+
+- Accuracy theo danh sách trích dẫn: **5/5 = 100%**.
+- Tỷ lệ output có `criteria` rỗng (không trích xuất): **1/5 = 20%**;
+  ca rỗng là case-03, nguồn không nêu AC.
+
+Metric thứ nhất không kiểm tra tự động ngữ nghĩa của `description`, và không
+nên diễn giải là accuracy tổng quát. Metric thứ hai là tỷ lệ trả rỗng trong bộ
+này, không phải tỷ lệ từ chối đúng trên mọi trường hợp. Các đáp án tham chiếu
+và nội dung diễn đạt cần người review; model nền và tham số không xác định.
+
+## Giới hạn effort sweep
+
+[Ảnh giao diện](effort-availability.png) ngày 27-12-2026 cho thấy Copilot
+Fusion chỉ cho chọn Standard; High và Max bị vô hiệu hóa theo gói hiện tại.
+Vì không có ít nhất hai mức để so trên cùng bộ đánh giá, chưa thực hiện effort
+sweep và chưa có căn cứ chọn reasoning depth theo route. Không dùng prompt
+khác để giả lập một mức effort rồi gọi đó là thiết lập model.
