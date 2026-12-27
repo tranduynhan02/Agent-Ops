@@ -5,5 +5,10 @@ Tên thư mục trùng `name`, metadata mô tả công việc, thời điểm d�
 hợp không dùng. Body có các bước review và [tài liệu tham khảo](../.github/skills/code-review-exercise/references/criteria.md).
 
 [fixture.js](fixture.js) là dữ liệu giả lập để thử review, không phải code
-sản phẩm. Ảnh chụp kích hoạt skill sẽ được thêm sau khi quan sát được agent
-thực sự gọi skill; chưa có ảnh thì chưa coi điều kiện nộp này là hoàn thành.
+sản phẩm. Ngày 27-12-2026, yêu cầu Copilot Fusion · Standard trong phiên cloud
+của repository review fixture mà không chỉ định tên skill. Agent đã tự kích
+hoạt `code-review-exercise`, đọc fixture và tài liệu tham khảo, rồi chỉ ra lỗi
+giới hạn chỉ số tại dòng 3. [Ảnh trace kích hoạt và kết quả](activation.png).
+
+Đây là một lần kích hoạt quan sát được, không phải đánh giá precision/recall
+hay bằng chứng về hành vi của các model hoặc lần chạy khác.
