@@ -40,5 +40,10 @@ TP=10, FP=0, FN=0, TN=10; precision=TP/(TP+FP)=10/10=100%;
 recall=TP/(TP+FN)=10/10=100%. Các con số chỉ áp dụng cho bộ câu giả lập và
 một lần chạy mỗi câu. Bộ câu tự gán nhãn, phần lớn dễ phân biệt; chưa có
 review nhãn độc lập, chưa so với phiên bản description trước, model nền của
-Fusion không được công bố. Chưa có ngưỡng team hoặc đồng đội review, vì vậy
-không kết luận đã qua gate toàn module.
+Fusion không được công bố.
+
+Ngày 27-12-2026, người dùng chọn ngưỡng cho bài tập: precision 85% và recall
+80%. Kết quả trên bộ 20 ca này vượt cả hai ngưỡng (đều 100%). Đây là ngưỡng
+do người dùng cung cấp, chưa được xác nhận là chính sách chính thức của team.
+Kết quả trigger không thay thế yêu cầu outcome vượt baseline hoặc peer review
+script và quyền, nên chưa đủ căn cứ kết luận đã qua gate toàn module.
