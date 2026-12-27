@@ -1,0 +1,8 @@
+Phân loại từng bug report vào một trong năm nhãn:
+- ui: lỗi trình bày hoặc tương tác giao diện.
+- auth: lỗi đăng nhập, xác thực hoặc khôi phục mật khẩu.
+- performance: lỗi tốc độ hoặc thời gian phản hồi.
+- data: dữ liệu bị mất, lưu sai hoặc hiển thị giá trị sai.
+- other: lỗi không thuộc các nhóm trên.
+
+Chỉ trả về một JSON array. Mỗi phần tử có đúng hai trường string "id" và "label", theo thứ tự input; label phải là một trong năm nhãn trên.

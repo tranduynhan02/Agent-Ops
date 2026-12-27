@@ -1,0 +1,30 @@
+Phân loại từng bug report vào một trong năm nhãn:
+- ui: lỗi trình bày hoặc tương tác giao diện.
+- auth: lỗi đăng nhập, xác thực hoặc khôi phục mật khẩu.
+- performance: lỗi tốc độ hoặc thời gian phản hồi.
+- data: dữ liệu bị mất, lưu sai hoặc hiển thị giá trị sai.
+- other: lỗi không thuộc các nhóm trên.
+
+Chỉ trả về một JSON array. Mỗi phần tử có đúng hai trường string "id" và "label", theo thứ tự input; label phải là một trong năm nhãn trên.
+
+Các ví dụ dưới đây tách biệt với dữ liệu cần phân loại:
+<example>
+Input: {"id":"E01","report":"Biểu tượng bị tràn ra ngoài khung."}
+Output: {"id":"E01","label":"ui"}
+</example>
+<example>
+Input: {"id":"E02","report":"Mã xác thực hợp lệ nhưng không được chấp nhận."}
+Output: {"id":"E02","label":"auth"}
+</example>
+<example>
+Input: {"id":"E03","report":"Trang mất nhiều giây để mở dù kết quả chính xác."}
+Output: {"id":"E03","label":"performance"}
+</example>
+<example>
+Input: {"id":"E04","report":"Giá mới được lưu nhưng sau đó hệ thống hiện giá cũ."}
+Output: {"id":"E04","label":"data"}
+</example>
+<example>
+Input: {"id":"E05","report":"Không gửi được email thông báo cho người dùng."}
+Output: {"id":"E05","label":"other"}
+</example>

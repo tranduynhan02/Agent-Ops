@@ -1,0 +1,12 @@
+[
+  {"id":"H01","report":"Nút lưu trên trang hồ sơ bị lệch ra ngoài màn hình khi dùng điện thoại.","expected":"ui"},
+  {"id":"H02","report":"Chữ ở menu bị chồng lên biểu tượng trong trình duyệt.","expected":"ui"},
+  {"id":"H03","report":"Đăng nhập bằng mật khẩu đúng nhưng hệ thống báo không hợp lệ.","expected":"auth"},
+  {"id":"H04","report":"Liên kết đặt lại mật khẩu hợp lệ lại bị từ chối.","expected":"auth"},
+  {"id":"H05","report":"Trang danh sách mất 30 giây mới hiển thị sau khi nhấn mở.","expected":"performance"},
+  {"id":"H06","report":"Tìm kiếm trở nên rất chậm khi danh mục có nhiều sản phẩm.","expected":"performance"},
+  {"id":"H07","report":"Sau khi lưu, địa chỉ giao hàng đã nhập biến mất khỏi đơn hàng.","expected":"data"},
+  {"id":"H08","report":"Báo cáo xuất ra ghi sai số lượng so với dữ liệu đã lưu.","expected":"data"},
+  {"id":"H09","report":"Không thể gửi thông báo đẩy dù đã bật quyền nhận thông báo.","expected":"other"},
+  {"id":"H10","report":"Ứng dụng đóng đột ngột khi mở phần trợ giúp, chưa rõ nguyên nhân.","expected":"other"}
+]
