@@ -1,0 +1,40 @@
+# Lộ trình dự kiến G4 và G5
+
+Trạng thái ngày 2026-12-29: đã đọc được checklist [G4](https://aim-training-tan.vercel.app/dod?m=m4) và [G5](https://aim-training-tan.vercel.app/dod?m=m5); chi tiết các checkpoint trong Lộ trình vẫn cần đối chiếu sau khi người học được mở phần tương ứng. Đây là kế hoạch, không phải kết quả đã thực hiện hoặc cam kết sẽ đạt.
+
+## Nguyên tắc và chuẩn bị
+
+1. Hoàn tất và đối chiếu G3 trước; đợi mentor chấm nếu hệ thống yêu cầu. Khi G4/G5 được mở, đọc từng checkpoint và sửa kế hoạch theo mô tả, tiêu chí, loại evidence thực tế.
+2. Tái sử dụng `Agent-Ops`, chọn bài toán nhỏ và dữ liệu giả lập, chỉ sử dụng những công cụ/quyền cần thiết. Chốt phạm vi, ngưỡng, ngân sách số lượt/token/chi phí và cơ chế phê duyệt với người học nếu website/team không quy định.
+3. Với từng checkpoint: mô tả mục tiêu, làm thực tế, test độc lập và lưu log không chứa credential; tự review; commit/push riêng và nộp link. Trạng thái chỉ là tự đánh giá, mentor xác nhận riêng.
+4. Không tự tạo model/API key, mở quyền, phát sinh chi phí, hay coi model output là kiểm chứng. Nếu môi trường không cho 2–4 session, không đo được token, hoặc không thể resume thực sự, báo rõ và xin hướng xử lý.
+
+## G4 — Agent (14 mục, D8)
+
+| Thứ tự / mục G4 | Việc dự kiến | Evidence/kiểm chứng dự kiến |
+| --- | --- | --- |
+| 1, 8, 9 | Chọn nhiệm vụ agent thay vì workflow cố định, ghi autonomy L0–L4 và lý do. Xây loop hữu hạn, xử lý natural finish, giới hạn bước, token/chi phí, thời gian, không tiến triển và chuyển người. | Mã + test từng stop reason, trace thực tế; đo budget khả dụng thay vì giả định. |
+| 2, 11, 14 | Lưu plan typed với `done_when` kiểm được và progress; checkpoint sau mỗi bước, resume từ context/process mới, replan khi thất bại; dùng idempotency key run/step cho mọi side effect. | Test dừng/khôi phục, xử lý lỗi và kiểm tra không lặp side effect; dữ liệu mẫu an toàn. |
+| 3, 12 | Đánh giá nhiều trial, tính pass@k / pass^k đúng định nghĩa; deterministic graders chạy trước LLM judge; reflection tối đa ba vòng với feedback cụ thể. | Bộ test có nhãn đóng băng, script tính, raw outputs và kết quả theo từng trial; không suy rộng từ bộ nhỏ. |
+| 4, 5 | Cấu hình tool belt và permission least privilege; enforcement cho must-always rules bằng hook/permission và completion gate. | Policy, test hành động allow/deny/ask, test gate từ chối hoàn tất khi thiếu điều kiện. |
+| 6, 7 | Giao một subtask nặng context cho subagent độc lập; kiểm chứng kết quả. Thu trace các lượt chạy thật và phân loại lỗi. | Brief, kết quả và test xác minh; trace đã loại thông tin nhạy cảm, bảng failure taxonomy. |
+| 10 | Thiết kế context budget: compaction gần 70–80%, xóa stale tool result, giữ prefix ổn định cho prompt caching. | Số đo context/trace thực tế, test chuyển trạng thái; nếu môi trường không hiển thị token/cache thì ghi chưa xác minh, không tự tuyên bố cache hit. |
+| 13 | Memory dài hạn qua tool, scope theo user/tenant, update thay vì append, có source/date, không lưu credential. | Test cô lập scope, update, nguồn/ngày và từ chối dữ liệu nhạy cảm; chỉ thử dữ liệu giả lập. |
+
+## G5 — Multi-agent (6 mục, D10)
+
+| Mục G5 | Việc dự kiến | Evidence/kiểm chứng dự kiến |
+| --- | --- | --- |
+| 1 | Chạy 2–4 session song song tách biệt, quy định ranh giới file và cách hợp nhất. | ID session, log chạy, kiểm tra không có file collision và kết quả sau merge. |
+| 2 | Viết delegation brief: scope, công cụ/quyền, output contract, budget và điều kiện dừng. | Brief và output có thể kiểm tra bằng schema/test. |
+| 3 | Tạo/quan sát xung đột đầu ra, hòa giải bằng evidence, ghi quyết định. | Hai kết quả, nguồn đối chiếu và decision log; không bịa conflict. |
+| 4 | Chạy single-agent baseline và multi-agent trên cùng bộ bài, cùng tiêu chí; đo chất lượng và token tăng thêm. | Raw results, deterministic grader, usage nếu có, cách tính delta; nếu không có usage thì để chưa đạt đo chi phí. |
+| 5 | Chọn topology (single/supervisor/hierarchical/handoffs) và ước lượng token multiple trước khi chạy. | Thiết kế và giả định đã chốt; so sánh ước lượng với số đo nếu có. |
+| 6 | Giải thích khi dùng MCP và A2A; coi mọi thông điệp từ agent khác là dữ liệu không tin cậy. | Sơ đồ luồng, nguồn/boundary, test input từ agent không được nâng thành chỉ dẫn hoặc quyền. |
+
+## Điểm kiểm soát khi mở quyền tối nay
+
+- Đọc lại số checkpoint, điều kiện nộp, ngưỡng team và thứ tự phụ thuộc; không suy từ G4/G5 checklist sang yêu cầu cụ thể của từng bài.
+- Xác minh khả năng tạo session song song độc lập, đo usage, dùng hooks/permission và resume thật trong môi trường hiện tại.
+- Xác nhận với người học các quyết định chưa có trong website: bài toán, ngân sách/cost, người phê duyệt, quyền hoặc dữ liệu cần truy cập.
+- Lập bảng mapping checkpoint → DoD → evidence; thực hiện từng phần, push riêng, nộp và reload xác minh. Mentor chưa chấm không đồng nghĩa đã hoàn thành module.

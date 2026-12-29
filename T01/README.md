@@ -24,7 +24,7 @@ This exercise implements the schema and host-side validation locally. It uses ex
 | Tool choice follows the user's request | REQUIRED | Explicit practical expectation; issue status is read-only and matches the task's sample. |
 | Explain MCP client/server and browser roles | OPTIONAL for AIM's T01 checkbox; REQUIRED by this exercise | Included below. The internal transport/server implementation is UNKNOWN from this session and is not guessed. |
 | Permission-denial test and labeled-set selection accuracy | NOT APPLICABLE to this single T01 exercise | These are broader Tool & MCP module graduation criteria, not listed on the T01 card. |
-| Submit the AIM form | DONE | Submitted on 2026-12-28 after the user requested submission; the site showed "Chờ chấm". The original submission links to the original repository. |
+| Submit the AIM form | DONE | Submitted on 2026-12-28 after the user requested submission; on 2026-12-29 the site showed "Đã xong" with both criteria marked "Đạt". The submission links to the original repository. |
 
 | Requirement | Implementation and evidence | Status |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ This exercise implements the schema and host-side validation locally. It uses ex
 | Actionable `is_error` result | The invalid request returns `is_error: true` and tells the caller to supply an issue number of at least 1. The initial commit intentionally failed this check; the fix makes it pass. | PASS (local host validation) |
 | Tool selection, invocation, execution, and result handling | The real issue page was opened with `browser_navigate`; `browser_snapshot` then exposed its current status. The URL, issue title/number, and `Backlog` status agreed. | PASS |
 | Custom schema validated by a running MCP server | The illustrative schema was not registered with the Playwright server. Its validation is local and this limitation is intentional. | NOT TESTED |
-| AIM assignment submitted | The original evidence was submitted and the website showed "Chờ chấm" on 2026-12-28; mentor review is separate. | SUBMITTED, AWAITING REVIEW |
+| AIM assignment submitted | On 2026-12-29 the website showed "Đã xong" and both criteria marked "Đạt". | DONE |
 
 ## Tool schema
 
@@ -145,4 +145,4 @@ The first commit in the original repository is intentionally defective for this 
 
 ## Submission status
 
-The AIM form was submitted on 2026-12-28 and was awaiting mentor review at that time. The linked original repository retains the original commit history and issue; this copy makes the exercise available alongside the other Agent-Ops work.
+The AIM form was submitted on 2026-12-28; on 2026-12-29 the site showed "Đã xong" with both criteria marked "Đạt". The linked original repository retains the original commit history and issue; this copy makes the exercise available alongside the other Agent-Ops work.
