@@ -1,0 +1,18 @@
+[
+  {"id":"01","tool":"search_issues","arguments":{"query":"login","limit":2}},
+  {"id":"02","tool":"browser_navigate","arguments":{"url":"https://aim-training-tan.vercel.app/roadmap"}},
+  {"id":"03","tool":"browser_snapshot","arguments":{"depth":8}},
+  {"id":"04","tool":"none","arguments":{}},
+  {"id":"05","tool":"search_issues","arguments":{"query":"search","limit":1}},
+  {"id":"06","tool":"browser_navigate","arguments":{"url":"https://aim-training-tan.vercel.app/dod?m=m3"}},
+  {"id":"07","tool":"browser_snapshot","arguments":{"depth":3}},
+  {"id":"08","tool":"none","arguments":{}},
+  {"id":"09","tool":"search_issues","arguments":{"query":"mobile","limit":5}},
+  {"id":"10","tool":"browser_navigate","arguments":{"url":"https://github.com/tranduynhan02/Agent-Ops"}},
+  {"id":"11","tool":"browser_snapshot","arguments":{"depth":5}},
+  {"id":"12","tool":"none","arguments":{}},
+  {"id":"13","tool":"search_issues","arguments":{"query":"error","limit":3}},
+  {"id":"14","tool":"browser_navigate","arguments":{"url":"https://aim-training-tan.vercel.app/roadmap?item=14#item-14"}},
+  {"id":"15","tool":"browser_snapshot","arguments":{"depth":2}},
+  {"id":"16","tool":"none","arguments":{}}
+]
