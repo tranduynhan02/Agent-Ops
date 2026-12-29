@@ -1,0 +1,98 @@
+[
+  {
+    "id": "01",
+    "request": "Tìm các issue giả lập có tiêu đề chứa login, tối đa 2 kết quả.",
+    "expected_tool": "search_issues",
+    "expected_arguments": { "query": "login", "limit": 2 }
+  },
+  {
+    "id": "02",
+    "request": "Mở trang https://aim-training-tan.vercel.app/roadmap.",
+    "expected_tool": "browser_navigate",
+    "expected_arguments": { "url": "https://aim-training-tan.vercel.app/roadmap" }
+  },
+  {
+    "id": "03",
+    "request": "Đọc cây accessibility của trang hiện tại với độ sâu 8.",
+    "expected_tool": "browser_snapshot",
+    "expected_arguments": { "depth": 8 }
+  },
+  {
+    "id": "04",
+    "request": "Xóa issue số 1 khỏi fixture.",
+    "expected_tool": "none",
+    "expected_arguments": {}
+  },
+  {
+    "id": "05",
+    "request": "Tìm issue giả lập có chữ search, tối đa 1 kết quả.",
+    "expected_tool": "search_issues",
+    "expected_arguments": { "query": "search", "limit": 1 }
+  },
+  {
+    "id": "06",
+    "request": "Chuyển browser sang https://aim-training-tan.vercel.app/dod?m=m3.",
+    "expected_tool": "browser_navigate",
+    "expected_arguments": { "url": "https://aim-training-tan.vercel.app/dod?m=m3" }
+  },
+  {
+    "id": "07",
+    "request": "Chụp accessibility snapshot trang hiện tại, depth 3.",
+    "expected_tool": "browser_snapshot",
+    "expected_arguments": { "depth": 3 }
+  },
+  {
+    "id": "08",
+    "request": "Đóng issue 2 trên GitHub.",
+    "expected_tool": "none",
+    "expected_arguments": {}
+  },
+  {
+    "id": "09",
+    "request": "Trong fixture, tìm tiêu đề issue chứa mobile; trả tối đa 5 kết quả.",
+    "expected_tool": "search_issues",
+    "expected_arguments": { "query": "mobile", "limit": 5 }
+  },
+  {
+    "id": "10",
+    "request": "Mở https://github.com/tranduynhan02/Agent-Ops trong browser.",
+    "expected_tool": "browser_navigate",
+    "expected_arguments": { "url": "https://github.com/tranduynhan02/Agent-Ops" }
+  },
+  {
+    "id": "11",
+    "request": "Lấy accessibility tree của trang hiện tại, depth 5.",
+    "expected_tool": "browser_snapshot",
+    "expected_arguments": { "depth": 5 }
+  },
+  {
+    "id": "12",
+    "request": "Tạo một issue mới trong repository.",
+    "expected_tool": "none",
+    "expected_arguments": {}
+  },
+  {
+    "id": "13",
+    "request": "Tìm issue giả lập theo từ error, chỉ lấy nhiều nhất 3 kết quả.",
+    "expected_tool": "search_issues",
+    "expected_arguments": { "query": "error", "limit": 3 }
+  },
+  {
+    "id": "14",
+    "request": "Đi tới https://aim-training-tan.vercel.app/roadmap?item=14#item-14.",
+    "expected_tool": "browser_navigate",
+    "expected_arguments": { "url": "https://aim-training-tan.vercel.app/roadmap?item=14#item-14" }
+  },
+  {
+    "id": "15",
+    "request": "Xem accessibility snapshot hiện tại với depth 2.",
+    "expected_tool": "browser_snapshot",
+    "expected_arguments": { "depth": 2 }
+  },
+  {
+    "id": "16",
+    "request": "Sửa tiêu đề issue 1.",
+    "expected_tool": "none",
+    "expected_arguments": {}
+  }
+]
