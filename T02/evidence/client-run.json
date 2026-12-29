@@ -1,0 +1,39 @@
+{
+  "client": "issue-search-demo-client",
+  "server": {
+    "name": "fixture-issue-search",
+    "version": "1.0.0"
+  },
+  "transport": "stdio",
+  "tools": [
+    "search_issues"
+  ],
+  "resources": [
+    "fixture://issues/info"
+  ],
+  "prompts": [
+    "summarize-issues"
+  ],
+  "call": {
+    "name": "search_issues",
+    "arguments": {
+      "query": "login",
+      "limit": 5
+    }
+  },
+  "result": {
+    "matches": [
+      {
+        "id": 1,
+        "title": "Login button fails on mobile",
+        "state": "open"
+      },
+      {
+        "id": 2,
+        "title": "Improve login error message",
+        "state": "closed"
+      }
+    ],
+    "total": 2
+  }
+}
