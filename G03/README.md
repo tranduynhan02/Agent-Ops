@@ -25,6 +25,17 @@ node G03\parallel-results.mjs
 
 Tool requests trong demo là message giả lập được tạo bằng code; message kết quả chưa được gửi tới model/API thật. Do đó đây là bằng chứng thực thi MCP và kiểm thử adapter, không phải trace model/provider end-to-end.
 
+### Quan sát thêm với Copilot và Playwright MCP
+
+Ngày 2026-12-29, trong phiên Copilot SDK trên VS Code, assistant đã yêu cầu chạy song song hai thao tác Playwright MCP chỉ đọc qua `multi_tool_use.parallel`:
+
+1. `browser_tabs` với `action: "list"` trả về một tab AIM DoD G3 đang mở.
+2. `browser_snapshot` với target là vùng G3 và `depth: 3` trả về heading, bảy list item và nút lưu. Assistant nhận được cả hai kết quả và dùng chúng để đối chiếu trang.
+
+Trước đó, một lệnh snapshot khác dùng reference đã hết hiệu lực và nhận lỗi `Ref ... not found ... Try capturing new snapshot`; assistant lấy snapshot mới rồi tiếp tục. Đây là quan sát từ phiên chat hiện tại, không phải log giao thức provider có thể đối chiếu độc lập từ repository. Giao diện theo người học hiển thị tên **Copilot Fusion**; mã định danh model/provider thực tế và cấu hình `tool_choice`/strict không được phiên này phơi bày.
+
+Hai kết quả đọc thành công không chứng minh message tiếp theo chứa đủ `tool_result` với ID tương ứng, hay lỗi được gửi dưới dạng `is_error`. Lỗi snapshot cũng xảy ra ở lượt riêng, không phải một phần của batch song song. Vì vậy mục 5 vẫn **Một phần** và mục 7 vẫn **Chưa đạt**.
+
 ## Tool shape và idempotency
 
 [`write-demo-server.mjs`](./write-demo-server.mjs) là MCP server stdio **riêng** với hai tool cần cho tác vụ tạo và liệt kê task giả lập: `create_mock_task` và `list_mock_tasks`. Mỗi tool phục vụ một intent; danh sách trả `id` dễ đọc, `limit` tối đa 10 và `nextOffset` để phân trang.
