@@ -32,9 +32,9 @@ Ngày 2026-12-29, trong phiên Copilot SDK trên VS Code, assistant đã yêu c�
 1. `browser_tabs` với `action: "list"` trả về một tab AIM DoD G3 đang mở.
 2. `browser_snapshot` với target là vùng G3 và `depth: 3` trả về heading, bảy list item và nút lưu. Assistant nhận được cả hai kết quả và dùng chúng để đối chiếu trang.
 
-Trước đó, một lệnh snapshot khác dùng reference đã hết hiệu lực và nhận lỗi `Ref ... not found ... Try capturing new snapshot`; assistant lấy snapshot mới rồi tiếp tục. Đây là quan sát từ phiên chat hiện tại, không phải log giao thức provider có thể đối chiếu độc lập từ repository. Giao diện theo người học hiển thị tên **Copilot Fusion**; mã định danh model/provider thực tế và cấu hình `tool_choice`/strict không được phiên này phơi bày.
+Trước đó, một lệnh snapshot khác dùng reference đã hết hiệu lực và nhận lỗi `Ref ... not found ... Try capturing new snapshot`; assistant lấy snapshot mới rồi tiếp tục. Kiểm tra metadata trong event log cục bộ cho thấy hai request song song đều có một start và một completion khớp `toolCallId`, và lỗi snapshot ở lượt riêng có `success: false`. Event log ghi provider `copilot` và model `gpt-6.1-terra` cho lượt gọi song song; tên hiển thị do người học cho biết là **Copilot Fusion**.
 
-Hai kết quả đọc thành công không chứng minh message tiếp theo chứa đủ `tool_result` với ID tương ứng, hay lỗi được gửi dưới dạng `is_error`. Lỗi snapshot cũng xảy ra ở lượt riêng, không phải một phần của batch song song. Vì vậy mục 5 vẫn **Một phần** và mục 7 vẫn **Chưa đạt**.
+Chỉ metadata được kiểm tra; log phiên có thể chứa dữ liệu nhạy cảm nên không được công khai. SDK events không phải raw request gửi provider: chúng không chứng minh message tiếp theo chứa đủ `tool_result` với ID tương ứng, hay lỗi được gửi dưới dạng `is_error`. Lỗi snapshot cũng xảy ra ở lượt riêng, không phải một phần của batch song song. Chưa quan sát được `tool_choice`/strict hoặc xác minh model này có từ chối forced tool choice hay không. Vì vậy mục 5 vẫn **Một phần** và mục 7 vẫn **Chưa đạt**.
 
 ## Tool shape và idempotency
 
