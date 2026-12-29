@@ -1,0 +1,47 @@
+{
+  "assistant": {
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "call-read",
+        "name": "search_issues",
+        "arguments": {
+          "query": "login",
+          "limit": 1
+        }
+      },
+      {
+        "type": "tool_use",
+        "id": "call-invalid",
+        "name": "search_issues",
+        "arguments": {
+          "query": "",
+          "limit": 1
+        }
+      }
+    ]
+  },
+  "next": {
+    "role": "user",
+    "content": [
+      {
+        "type": "tool_result",
+        "tool_use_id": "call-read",
+        "is_error": false,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"matches\":[{\"id\":1,\"title\":\"Login button fails on mobile\",\"state\":\"open\"}],\"total\":2}"
+          }
+        ]
+      },
+      {
+        "type": "tool_result",
+        "tool_use_id": "call-invalid",
+        "is_error": true,
+        "content": "Tool call failed. Check the tool name and input schema before retrying."
+      }
+    ]
+  }
+}

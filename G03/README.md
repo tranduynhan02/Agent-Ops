@@ -12,9 +12,20 @@ node G03\check-selection.js
 
 Kết quả: chọn đúng tool **16/16**, arguments khớp chính xác **16/16**, cả hai đúng **16/16**. Đếm theo exact match của từng ca, kể cả `none` với `{}`; không chỉ kiểm tra JSON hợp lệ.
 
+## Parallel tool results
+
+[`parallel-results.mjs`](./parallel-results.mjs) thực hiện hai MCP call song song tới server T02 và tạo một message tiếp theo chứa đủ `tool_result`, matching `tool_use_id`, lỗi `is_error` và hướng dẫn sửa. [Log chạy thật](./parallel-run.json) có một lệnh đọc đúng và một lệnh bị schema từ chối; test còn kiểm tra lỗi transport và ID trùng.
+
+```powershell
+node --test G03\test\parallel-results.test.mjs
+node G03\parallel-results.mjs
+```
+
+Tool requests trong demo là message giả lập được tạo bằng code; message kết quả chưa được gửi tới model/API thật. Do đó đây là bằng chứng thực thi MCP và kiểm thử adapter, không phải trace model/provider end-to-end.
+
 ## Giới hạn
 
 - Đây là một lượt model trên 16 ca tổng hợp, trình tự 4 loại lặp lại và câu hỏi có nêu rõ tham số. Không chứng minh độ chính xác ngoài bộ này, độ bền qua nhiều lượt, hoặc kết quả trong production.
 - Model chỉ đề xuất lựa chọn qua text; không có tool calling thực ở lượt đánh giá này. Lượt client/server MCP thực và permission test tách riêng tại [T02](../T02) và [T03](../T03).
 - Chưa có ngưỡng chính thức của team cho lựa chọn tool và tham số, nên không tuyên bố đã qua gate toàn module.
-- Các mục G3 về message protocol (parallel results/matching IDs), tool shape có write idempotency, và `tool_choice` với model tương ứng chưa được chứng minh đầy đủ.
+- Các mục G3 về message protocol end-to-end với model, tool shape có write idempotency, và `tool_choice` với model tương ứng chưa được chứng minh đầy đủ.
