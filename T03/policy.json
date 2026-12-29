@@ -1,0 +1,9 @@
+{
+  "description": "Training policy for a local read-only issue fixture. No access to real GitHub or external credentials.",
+  "default": "deny",
+  "tools": {
+    "search_issues": "allow",
+    "export_report": "ask",
+    "delete_issue": "deny"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "policy": {
+    "search_issues": "allow",
+    "delete_issue": "deny",
+    "export_report": "ask",
+    "unknown": "deny"
+  },
+  "allowed": {
+    "is_error": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"matches\":[{\"id\":1,\"title\":\"Login button fails on mobile\",\"state\":\"open\"}],\"total\":2}"
+      }
+    ]
+  },
+  "denied": {
+    "is_error": true,
+    "reason": "Permission denied. Use search_issues for read-only access."
+  },
+  "asked": {
+    "is_error": true,
+    "reason": "Approval required; no tool call was made."
+  },
+  "direct_server_call": {
+    "is_error": true,
+    "message": "MCP error -32602: Tool delete_issue not found"
+  },
+  "read_result_unchanged": true,
+  "audit": [
+    {
+      "event": "tool_call",
+      "decision": "allow",
+      "outcome": "completed"
+    },
+    {
+      "event": "tool_call",
+      "decision": "deny",
+      "outcome": "blocked"
+    },
+    {
+      "event": "tool_call",
+      "decision": "ask",
+      "outcome": "approval_required"
+    }
+  ]
+}
