@@ -1,0 +1,30 @@
+﻿{
+  "first": {
+    "task": {
+      "id": "TASK-1",
+      "title": "Verify synthetic requirement"
+    },
+    "replayed": false
+  },
+  "retry": {
+    "task": {
+      "id": "TASK-1",
+      "title": "Verify synthetic requirement"
+    },
+    "replayed": true
+  },
+  "conflict": {
+    "isError": true,
+    "message": "Idempotency key already used with a different title. Use a new key for a new task."
+  },
+  "list": {
+    "items": [
+      {
+        "id": "TASK-1",
+        "title": "Verify synthetic requirement"
+      }
+    ],
+    "total": 1,
+    "nextOffset": null
+  }
+}
