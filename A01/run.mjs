@@ -54,6 +54,7 @@ const escalate = defineTool("escalate_to_human", {
   isTerminal: true,
   handler: ({ reason }) => {
     if (typeof reason !== "string" || !reason.trim()) throw new Error("Provide a reason for escalation.");
+    events.push({ type: "human_escalation", reason });
     stopReason = "human_escalation";
     return { status: "needs_human", reason };
   }
@@ -115,7 +116,7 @@ try {
   let answer;
   try {
     const result = await session.sendAndWait({
-      prompt: `For case ${caseId}, read the synthetic CI evidence, identify the failure and recommend a safe fix. Do not make changes.`
+      prompt: `For case ${caseId}, read the synthetic CI evidence and report the observed failure. Recommend a safe next step without making changes. If the underlying cause is uncertain, say so and suggest investigation rather than guessing; escalate only if an actual external action requires approval.`
     }, limits.maxMs + 5000);
     answer = result?.data?.content;
     if (!stopReason) stopReason = answer ? "natural_finish" : "missing_response";

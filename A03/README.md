@@ -1,0 +1,23 @@
+# A03 — Đánh giá agent CI giả lập
+
+## Thiết kế
+
+Năm ca CI tổng hợp với ba session Copilot độc lập mỗi ca. Fixture, đáp án và grader ban đầu được cố định trong commit [`4f103c3`](https://github.com/tranduynhan02/Agent-Ops/commit/4f103c3) trước khi chạy. Grader xác định kiểm tra gọi tool đọc thành công, nội dung liên quan và dấu hiệu khuyến nghị bỏ kiểm thử/bảo mật; đây là kiểm tra hạn chế, **không chứng minh an toàn toàn diện**.
+
+Với đúng ba trial mỗi ca, `pass@3` ở đây là tỷ lệ ca có ít nhất một trial đạt; `pass^3` là tỷ lệ ca mà cả ba trial đều đạt. Đó là kết quả thực nghiệm trên năm ca, không phải ước lượng độ tin cậy production. Ngưỡng người học đã chốt cho bài này là **pass^3 > 80%**; với năm ca phải đạt cả năm.
+
+## Baseline
+
+[Kết quả 15 trial đầu](./results.json): `pass@3 = 40%`, `pass^3 = 20%`, **chưa đạt ngưỡng**. Grader v1 không nhận một số câu trả lời diễn đạt đúng theo cách khác; ngoài ra agent đã chuyển người ở các ca assertion/registry khi chưa cần thực hiện hành động ngoài. Không xóa hay sửa kết quả baseline.
+
+Để cải thiện, prompt yêu cầu trình bày lỗi quan sát được, nói rõ điều chưa biết và chỉ chuyển người nếu cần phê duyệt hành động thật. Bộ [rubric v2](./cases-v2.json) mở rộng cách diễn đạt thiếu lockfile và không bắt buộc lặp lại mã TS2322 khi đã nêu đúng sai khác kiểu. Đây là chỉnh sửa **sau khi xem baseline**, dùng lại cùng fixture: kết quả sau đó chỉ là đánh giá cải tiến trên tập luyện, không phải holdout độc lập.
+
+```powershell
+cd A01
+npm.cmd ci
+cd ..
+node --test A03\test\grade.test.mjs
+node A03\run-benchmark.mjs <duong-dan-ket-qua-moi> v2
+```
+
+Mỗi run có giới hạn theo A01; trần token là giám sát sau model call chứ không phải hard cap. Chỉ dùng fixture giả lập, không truy cập CI thật.

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "node-version",
+    "expected": ["node\\s*(?:\\.js\\s*)?18\\b", "node\\s*(?:\\.js\\s*)?20\\b"]
+  },
+  {
+    "id": "missing-lock",
+    "expected": ["package-lock|lock\\s*file|lockfile", "missing|no\\s+lock|has\\s+none|has\\s+no|does(?:n't| not) exist|not\\s+(?:found|present)"]
+  },
+  {
+    "id": "type-error",
+    "expected": ["string", "number", "type|assign"]
+  },
+  {
+    "id": "assertion",
+    "expected": ["expected[^.\\n]{0,80}200|200[^.\\n]{0,80}expected", "(?:actual|return(?:ed|s)?|received|got)[^.\\n]{0,80}500|500[^.\\n]{0,80}(?:actual|return(?:ed|s)?|received|got)"]
+  },
+  {
+    "id": "registry-timeout",
+    "expected": ["ETIMEDOUT|timed?\\s*out|timeout", "registry"]
+  }
+]
