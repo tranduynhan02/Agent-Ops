@@ -1,5 +1,24 @@
 # Lộ trình dự kiến G4 và G5
 
+## G4: chia hai ngày theo checkpoint AIM
+
+Đối chiếu ngày 2026-12-30: G4 có A01–A08 và 14 mục DoD. Hai ngày là kế hoạch thực hiện, không phải xác nhận đã hoàn thành.
+
+| Ngày | Checkpoint | Deliverable trên AIM | DoD liên quan |
+| --- | --- | --- | --- |
+| 1 | A01 Agent loop | Code loop và log dừng đúng giới hạn; kiểm tra giới hạn lượt, token, thời gian và stop reason | 1, 8, 9 |
+| 1 | A02 Planning & state | File kế hoạch, tiến độ và log resume sau khi dừng | 2, 11, 14 |
+| 1 | A03 Agent evaluation | Bộ nhiệm vụ, grader và bảng nhiều trial; phân biệt pass@k / pass^k | 3, 12 |
+| 1 | A04 Runtime & tool belt | Cấu hình runtime, tool belt, quyền và lý do chọn | 4 |
+| 2 | A05 Context & memory | Số token trước/sau dọn context, file quyết định | 2, 10, 13 |
+| 2 | A06 Guardrails | Hook/quyền và log hành động bị chặn | 5 |
+| 2 | A07 Subagents | Brief, log giao việc và kiểm chứng output | 6 |
+| 2 | A08 Observability | Trace nhiều lần chạy và bảng phân loại lỗi | 7 |
+
+Người học đã chọn bài gỡ lỗi CI **giả lập**, tối đa 15 bước, 60 giây và 8.000 token mỗi lượt; ngưỡng thực hành `pass^3 > 80%`, không mặc định là ngưỡng mentor. Được dùng Copilot hiện có và quota của nó, không tự mở API trả phí. Không chạy CI thật hoặc thay đổi tài nguyên bên ngoài. Chỉ nộp từng checkpoint và đánh Đạt các mục có đủ evidence; mentor xác nhận riêng.
+
+Tại thời điểm kiểm tra, SDK Copilot cài cục bộ khởi động được nhưng báo chưa xác thực, dù VS Code đã đăng nhập. Tài liệu SDK mô tả `maxToolTurns` và giới hạn AI Credits mềm, chưa xác minh có thể áp đặt trần 8.000 token cứng. Không coi token ước lượng hoặc test giả lập là số đo/thực thi agent thật; nếu không thực thi được phải giữ trạng thái tương ứng chưa hoàn tất.
+
 Trạng thái ngày 2026-12-29: đã đọc được checklist [G4](https://aim-training-tan.vercel.app/dod?m=m4) và [G5](https://aim-training-tan.vercel.app/dod?m=m5); chi tiết các checkpoint trong Lộ trình vẫn cần đối chiếu sau khi người học được mở phần tương ứng. Đây là kế hoạch, không phải kết quả đã thực hiện hoặc cam kết sẽ đạt.
 
 ## Nguyên tắc và chuẩn bị
