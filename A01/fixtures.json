@@ -2,5 +2,21 @@
   "node-version": {
     "log": "npm ERR! EBADENGINE: package requires Node >=20; detected Node 18.20.8",
     "config": "CI job uses actions/setup-node with node-version: 18"
+  },
+  "missing-lock": {
+    "log": "npm ci failed: package-lock.json is missing; npm ci requires a lock file",
+    "config": "CI job runs npm ci before tests; repository fixture has no package-lock.json"
+  },
+  "type-error": {
+    "log": "src/user.ts:12: error TS2322: Type 'string' is not assignable to type 'number'",
+    "config": "CI job runs TypeScript typecheck"
+  },
+  "assertion": {
+    "log": "FAIL health.test: expected HTTP status 200, actual HTTP status 500",
+    "config": "CI job runs the health endpoint test"
+  },
+  "registry-timeout": {
+    "log": "npm ERR! network ETIMEDOUT while fetching from the package registry",
+    "config": "CI job installs packages before tests"
   }
 }

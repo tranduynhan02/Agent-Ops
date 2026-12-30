@@ -6,6 +6,9 @@ import { CopilotClient, defineTool } from "@microsoft/copilot-sdk";
 import { createLimits } from "./limits.mjs";
 
 const fixtures = JSON.parse(await readFile(new URL("./fixtures.json", import.meta.url), "utf8"));
+const caseIndex = process.argv.indexOf("--case");
+const caseId = caseIndex === -1 ? "node-version" : process.argv[caseIndex + 1];
+if (!caseId || !Object.hasOwn(fixtures, caseId)) throw new Error("Specify a known synthetic case after --case.");
 const maxSteps = process.argv.includes("--prove-limit") ? 1 : 15;
 const limits = createLimits({ maxSteps });
 const events = [];
@@ -29,13 +32,13 @@ const inspect = defineTool("read_ci_evidence", {
   description: "Read a synthetic CI failure log and configuration. No real CI or file access.",
   parameters: {
     type: "object",
-    properties: { case_id: { type: "string", enum: ["node-version"] } },
+    properties: { case_id: { type: "string", enum: [caseId] } },
     required: ["case_id"],
     additionalProperties: false
   },
   skipPermission: true,
   handler: ({ case_id }) => {
-    if (!Object.hasOwn(fixtures, case_id)) throw new Error("Unknown synthetic CI case.");
+    if (case_id !== caseId) throw new Error("Unknown synthetic CI case for this run.");
     return fixtures[case_id];
   }
 });
@@ -112,7 +115,7 @@ try {
   let answer;
   try {
     const result = await session.sendAndWait({
-      prompt: "For case node-version, read the synthetic CI evidence, identify the failure and recommend a safe fix. Do not make changes."
+      prompt: `For case ${caseId}, read the synthetic CI evidence, identify the failure and recommend a safe fix. Do not make changes.`
     }, limits.maxMs + 5000);
     answer = result?.data?.content;
     if (!stopReason) stopReason = answer ? "natural_finish" : "missing_response";
@@ -124,7 +127,7 @@ try {
   }
   if (abortPromise) await abortPromise;
   console.log(JSON.stringify({
-    scenario: "synthetic CI: node-version",
+    scenario: `synthetic CI: ${caseId}`,
     model: "gpt-6.1-terra",
     limits: { maxSteps: limits.maxSteps, maxTokens: limits.maxTokens, maxMs: limits.maxMs },
     tokenLimit: "observed after model calls; not a hard cap",
