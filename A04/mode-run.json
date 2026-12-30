@@ -1,0 +1,31 @@
+{
+  "toolList": [
+    "search_issues"
+  ],
+  "planRead": {
+    "matches": [
+      {
+        "id": 1,
+        "title": "Login button fails on mobile",
+        "state": "open"
+      }
+    ],
+    "total": 2
+  },
+  "planWrite": {
+    "is_error": true,
+    "reason": "Planning mode is read-only. Switch to execute mode and request approval if needed."
+  },
+  "executeUnapproved": {
+    "is_error": true,
+    "reason": "Approval required; no tool call was made."
+  },
+  "executeApproved": {
+    "is_error": true,
+    "reason": "Approved action is not implemented in this read-only exercise."
+  },
+  "executeDenied": {
+    "is_error": true,
+    "reason": "Permission denied. Use search_issues for read-only access."
+  }
+}
