@@ -1,0 +1,12 @@
+{
+  "name": "aim-a01-agent-loop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@microsoft/copilot-sdk": "2.0.16"
+  }
+}

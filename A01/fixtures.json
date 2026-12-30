@@ -1,0 +1,6 @@
+{
+  "node-version": {
+    "log": "npm ERR! EBADENGINE: package requires Node >=20; detected Node 18.20.8",
+    "config": "CI job uses actions/setup-node with node-version: 18"
+  }
+}

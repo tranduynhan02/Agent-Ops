@@ -1,0 +1,36 @@
+{
+  "scenario": "synthetic CI: node-version",
+  "model": "gpt-6.1-terra",
+  "limits": {
+    "maxSteps": 15,
+    "maxTokens": 8000,
+    "maxMs": 60000
+  },
+  "tokenLimit": "observed after model calls; not a hard cap",
+  "stopReason": "natural_finish",
+  "tokensObserved": 657,
+  "durationMs": 12929,
+  "events": [
+    {
+      "type": "usage",
+      "inputTokens": 252,
+      "outputTokens": 22
+    },
+    {
+      "type": "tool_start",
+      "name": "read_ci_evidence",
+      "id": "call_0228306eab2d42d988e240d5e21aa553"
+    },
+    {
+      "type": "tool_complete",
+      "id": "call_0228306eab2d42d988e240d5e21aa553",
+      "success": true
+    },
+    {
+      "type": "usage",
+      "inputTokens": 327,
+      "outputTokens": 56
+    }
+  ],
+  "answer": "**Failure:** CI uses Node 18, but the package requires Node 20 or later.\n\n**Safe fix:** Update the CI job’s `actions/setup-node` configuration to use a supported Node version, such as Node 20. No changes were made."
+}

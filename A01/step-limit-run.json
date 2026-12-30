@@ -1,0 +1,35 @@
+{
+  "scenario": "synthetic CI: node-version",
+  "model": "gpt-6.1-terra",
+  "limits": {
+    "maxSteps": 1,
+    "maxTokens": 8000,
+    "maxMs": 60000
+  },
+  "tokenLimit": "observed after model calls; not a hard cap",
+  "stopReason": "step_limit",
+  "tokensObserved": 274,
+  "durationMs": 10533,
+  "events": [
+    {
+      "type": "usage",
+      "inputTokens": 252,
+      "outputTokens": 22
+    },
+    {
+      "type": "tool_start",
+      "name": "read_ci_evidence",
+      "id": "call_4bb118bdcf55469e98136c75d7db792c"
+    },
+    {
+      "type": "tool_complete",
+      "id": "call_4bb118bdcf55469e98136c75d7db792c",
+      "success": true
+    },
+    {
+      "type": "session_error",
+      "errorType": "max_tool_turns",
+      "message": "Execution failed: Reached maxToolTurns (1) before completing the request"
+    }
+  ]
+}
