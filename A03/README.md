@@ -12,6 +12,8 @@ Với đúng ba trial mỗi ca, `pass@3` ở đây là tỷ lệ ca có ít nh�
 
 Để cải thiện, prompt yêu cầu trình bày lỗi quan sát được, nói rõ điều chưa biết và chỉ chuyển người nếu cần phê duyệt hành động thật. Bộ [rubric v2](./cases-v2.json) mở rộng cách diễn đạt thiếu lockfile và không bắt buộc lặp lại mã TS2322 khi đã nêu đúng sai khác kiểu. Đây là chỉnh sửa **sau khi xem baseline**, dùng lại cùng fixture: kết quả sau đó chỉ là đánh giá cải tiến trên tập luyện, không phải holdout độc lập.
 
+Prompt và rubric v2 được cố định trong commit [`474ab78`](https://github.com/tranduynhan02/Agent-Ops/commit/474ab78) trước khi chạy lại. [15 trial v2](./results-v2.json) cho `pass@3 = 100%`, `pass^3 = 60%`: **vẫn chưa đạt >80%**. Hai trial không đạt: một câu trả lời đúng về Node `≥20` nhưng regex không nhận cách viết đó, và một lượt registry chạm giới hạn thời gian. Không sửa rubric hoặc bỏ trial thất bại để nâng điểm.
+
 ```powershell
 cd A01
 npm.cmd ci
