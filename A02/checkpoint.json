@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "run_id": "966f7783-99d8-43b8-8ec1-4044bd40b019",
+  "goal": "Diagnose and verify a synthetic CI Node version failure",
+  "steps": [
+    {
+      "id": "diagnose",
+      "done_when": {
+        "kind": "copilot_read_and_answer"
+      },
+      "status": "done"
+    },
+    {
+      "id": "verify",
+      "done_when": {
+        "kind": "fixture_answer_verified"
+      },
+      "status": "done"
+    }
+  ],
+  "result": {
+    "scenario": "synthetic CI: node-version",
+    "model": "gpt-6.1-terra",
+    "limits": {
+      "maxSteps": 15,
+      "maxTokens": 8000,
+      "maxMs": 60000
+    },
+    "tokenLimit": "observed after model calls; not a hard cap",
+    "stopReason": "natural_finish",
+    "tokensObserved": 646,
+    "durationMs": 11252,
+    "events": [
+      {
+        "type": "usage",
+        "inputTokens": 252,
+        "outputTokens": 22
+      },
+      {
+        "type": "tool_start",
+        "name": "read_ci_evidence",
+        "id": "call_db856d9388d9464bb52fbea19d2905b5"
+      },
+      {
+        "type": "tool_complete",
+        "id": "call_db856d9388d9464bb52fbea19d2905b5",
+        "success": true
+      },
+      {
+        "type": "usage",
+        "inputTokens": 327,
+        "outputTokens": 45
+      }
+    ],
+    "answer": "The job uses Node 18, but the package requires Node 20 or later. Recommend updating `actions/setup-node` to use Node 20, then verifying the CI job. No changes were made."
+  }
+}
