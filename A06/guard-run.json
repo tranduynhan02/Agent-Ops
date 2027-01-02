@@ -1,0 +1,36 @@
+﻿{
+  "audit": [
+    {
+      "event": "tool_call",
+      "decision": "deny",
+      "outcome": "blocked"
+    },
+    {
+      "event": "tool_call",
+      "decision": "ask",
+      "outcome": "approval_required"
+    },
+    {
+      "event": "tool_call",
+      "decision": "allow",
+      "outcome": "completed"
+    }
+  ],
+  "deleted": {
+    "is_error": true,
+    "reason": "Permission denied. Use search_issues for read-only access."
+  },
+  "write": {
+    "is_error": true,
+    "reason": "Approval required; no tool call was made."
+  },
+  "readVerified": true,
+  "blockedCompletion": {
+    "complete": false,
+    "reason": "Human approval is pending."
+  },
+  "passedCompletion": {
+    "complete": true,
+    "reason": "All demo checks passed."
+  }
+}
