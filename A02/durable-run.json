@@ -1,0 +1,78 @@
+﻿{
+  "replanned": {
+    "runId": "synthetic-run",
+    "evidence": null,
+    "steps": [
+      {
+        "id": "diagnose",
+        "status": "failed",
+        "done_when": "ci_evidence"
+      },
+      {
+        "id": "collect_evidence",
+        "status": "pending",
+        "done_when": "ci_evidence"
+      },
+      {
+        "id": "write_report",
+        "status": "pending",
+        "done_when": "report_saved"
+      }
+    ]
+  },
+  "interrupted": true,
+  "afterRollback": {
+    "plan": {
+      "runId": "synthetic-run",
+      "evidence": "npm ERR! EBADENGINE: package requires Node >=20; detected Node 18.20.8",
+      "steps": [
+        {
+          "id": "diagnose",
+          "status": "failed",
+          "done_when": "ci_evidence"
+        },
+        {
+          "id": "collect_evidence",
+          "status": "done",
+          "done_when": "ci_evidence"
+        },
+        {
+          "id": "write_report",
+          "status": "pending",
+          "done_when": "report_saved"
+        }
+      ]
+    },
+    "effects": []
+  },
+  "resumed": {
+    "plan": {
+      "runId": "synthetic-run",
+      "evidence": "npm ERR! EBADENGINE: package requires Node >=20; detected Node 18.20.8",
+      "steps": [
+        {
+          "id": "diagnose",
+          "status": "failed",
+          "done_when": "ci_evidence"
+        },
+        {
+          "id": "collect_evidence",
+          "status": "done",
+          "done_when": "ci_evidence"
+        },
+        {
+          "id": "write_report",
+          "status": "done",
+          "done_when": "report_saved"
+        }
+      ]
+    },
+    "effects": [
+      {
+        "run_id": "synthetic-run",
+        "step_id": "write_report",
+        "report": "Synthetic CI uses Node 18 while package requires Node >=20."
+      }
+    ]
+  }
+}
