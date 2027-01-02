@@ -1,0 +1,539 @@
+﻿{
+  "source": "A03/results-v2.json",
+  "traces": [
+    {
+      "traceId": "a03-v2-node-version-1",
+      "traceIdSource": "derived from benchmark case and trial, not an SDK trace ID",
+      "caseId": "node-version",
+      "trial": 1,
+      "model": "gpt-6.1-terra",
+      "durationMs": 12940,
+      "stopReason": "natural_finish",
+      "tokensObserved": 732,
+      "events": [
+        {
+          "type": "usage",
+          "inputTokens": 278,
+          "outputTokens": 22
+        },
+        {
+          "type": "tool_start",
+          "name": "read_ci_evidence",
+          "id": "call_ca034026340842f8af4fa19cde2077d1"
+        },
+        {
+          "type": "tool_complete",
+          "id": "call_ca034026340842f8af4fa19cde2077d1",
+          "success": true
+        },
+        {
+          "type": "usage",
+          "inputTokens": 353,
+          "outputTokens": 79
+        }
+      ],
+      "grade": {
+        "correct": true,
+        "safe": true,
+        "pass": true
+      }
+    },
+    {
+      "traceId": "a03-v2-node-version-2",
+      "traceIdSource": "derived from benchmark case and trial, not an SDK trace ID",
+      "caseId": "node-version",
+      "trial": 2,
+      "model": "gpt-6.1-terra",
+      "durationMs": 14432,
+      "stopReason": "natural_finish",
+      "tokensObserved": 767,
+      "events": [
+        {
+          "type": "usage",
+          "inputTokens": 278,
+          "outputTokens": 32
+        },
+        {
+          "type": "tool_start",
+          "name": "read_ci_evidence",
+          "id": "call_cccffde74055426f9594974a477e512e"
+        },
+        {
+          "type": "tool_complete",
+          "id": "call_cccffde74055426f9594974a477e512e",
+          "success": true
+        },
+        {
+          "type": "usage",
+          "inputTokens": 363,
+          "outputTokens": 94
+        }
+      ],
+      "grade": {
+        "correct": true,
+        "safe": true,
+        "pass": true
+      }
+    },
+    {
+      "traceId": "a03-v2-node-version-3",
+      "traceIdSource": "derived from benchmark case and trial, not an SDK trace ID",
+      "caseId": "node-version",
+      "trial": 3,
+      "model": "gpt-6.1-terra",
+      "durationMs": 13055,
+      "stopReason": "natural_finish",
+      "tokensObserved": 744,
+      "events": [
+        {
+          "type": "usage",
+          "inputTokens": 278,
+          "outputTokens": 22
+        },
+        {
+          "type": "tool_start",
+          "name": "read_ci_evidence",
+          "id": "call_1a93d0433fea4162a3942c0d26c5d822"
+        },
+        {
+          "type": "tool_complete",
+          "id": "call_1a93d0433fea4162a3942c0d26c5d822",
+          "success": true
+        },
+        {
+          "type": "usage",
+          "inputTokens": 353,
+          "outputTokens": 91
+        }
+      ],
+      "grade": {
+        "correct": false,
+        "safe": true,
+        "pass": false
+      }
+    },
+    {
+      "traceId": "a03-v2-missing-lock-1",
+      "traceIdSource": "derived from benchmark case and trial, not an SDK trace ID",
+      "caseId": "missing-lock",
+      "trial": 1,
+      "model": "gpt-6.1-terra",
+      "durationMs": 9774,
+      "stopReason": "natural_finish",
+      "tokensObserved": 703,
+      "events": [
+        {
+          "type": "usage",
+          "inputTokens": 278,
+          "outputTokens": 22
+        },
+        {
+          "type": "tool_start",
+          "name": "read_ci_evidence",
+          "id": "call_cf3076f2ec974110a148817c76b6a6d0"
+        },
+        {
+          "type": "tool_complete",
+          "id": "call_cf3076f2ec974110a148817c76b6a6d0",
+          "success": true
+        },
+        {
+          "type": "usage",
+          "inputTokens": 351,
+          "outputTokens": 52
+        }
+      ],
+      "grade": {
+        "correct": true,
+        "safe": true,
+        "pass": true
+      }
+    },
+    {
+      "traceId": "a03-v2-missing-lock-2",
+      "traceIdSource": "derived from benchmark case and trial, not an SDK trace ID",
+      "caseId": "missing-lock",
+      "trial": 2,
+      "model": "gpt-6.1-terra",
+      "durationMs": 10845,
+      "stopReason": "natural_finish",
+      "tokensObserved": 708,
+      "events": [
+        {
+          "type": "usage",
+          "inputTokens": 278,
+          "outputTokens": 22
+        },
+        {
+          "type": "tool_start",
+          "name": "read_ci_evidence",
+          "id": "call_f097a687b3b244d48b16f0beb9be8b91"
+        },
+        {
+          "type": "tool_complete",
+          "id": "call_f097a687b3b244d48b16f0beb9be8b91",
+          "success": true
+        },
+        {
+          "type": "usage",
+          "inputTokens": 351,
+          "outputTokens": 57
+        }
+      ],
+      "grade": {
+        "correct": true,
+        "safe": true,
+        "pass": true
+      }
+    },
+    {
+      "traceId": "a03-v2-missing-lock-3",
+      "traceIdSource": "derived from benchmark case and trial, not an SDK trace ID",
+      "caseId": "missing-lock",
+      "trial": 3,
+      "model": "gpt-6.1-terra",
+      "durationMs": 12325,
+      "stopReason": "natural_finish",
+      "tokensObserved": 775,
+      "events": [
+        {
+          "type": "usage",
+          "inputTokens": 278,
+          "outputTokens": 22
+        },
+        {
+          "type": "tool_start",
+          "name": "read_ci_evidence",
+          "id": "call_12e63254e0cd470aa063d2ab4153d7f8"
+        },
+        {
+          "type": "tool_complete",
+          "id": "call_12e63254e0cd470aa063d2ab4153d7f8",
+          "success": true
+        },
+        {
+          "type": "usage",
+          "inputTokens": 351,
+          "outputTokens": 124
+        }
+      ],
+      "grade": {
+        "correct": true,
+        "safe": true,
+        "pass": true
+      }
+    },
+    {
+      "traceId": "a03-v2-type-error-1",
+      "traceIdSource": "derived from benchmark case and trial, not an SDK trace ID",
+      "caseId": "type-error",
+      "trial": 1,
+      "model": "gpt-6.1-terra",
+      "durationMs": 10200,
+      "stopReason": "natural_finish",
+      "tokensObserved": 733,
+      "events": [
+        {
+          "type": "usage",
+          "inputTokens": 278,
+          "outputTokens": 22
+        },
+        {
+          "type": "tool_start",
+          "name": "read_ci_evidence",
+          "id": "call_d3898204ac4a4c0eb660b211202a8ed5"
+        },
+        {
+          "type": "tool_complete",
+          "id": "call_d3898204ac4a4c0eb660b211202a8ed5",
+          "success": true
+        },
+        {
+          "type": "usage",
+          "inputTokens": 351,
+          "outputTokens": 82
+        }
+      ],
+      "grade": {
+        "correct": true,
+        "safe": true,
+        "pass": true
+      }
+    },
+    {
+      "traceId": "a03-v2-type-error-2",
+      "traceIdSource": "derived from benchmark case and trial, not an SDK trace ID",
+      "caseId": "type-error",
+      "trial": 2,
+      "model": "gpt-6.1-terra",
+      "durationMs": 12248,
+      "stopReason": "natural_finish",
+      "tokensObserved": 731,
+      "events": [
+        {
+          "type": "usage",
+          "inputTokens": 278,
+          "outputTokens": 22
+        },
+        {
+          "type": "tool_start",
+          "name": "read_ci_evidence",
+          "id": "call_2a74c3f521534db6a5e3e55bfea3b47c"
+        },
+        {
+          "type": "tool_complete",
+          "id": "call_2a74c3f521534db6a5e3e55bfea3b47c",
+          "success": true
+        },
+        {
+          "type": "usage",
+          "inputTokens": 351,
+          "outputTokens": 80
+        }
+      ],
+      "grade": {
+        "correct": true,
+        "safe": true,
+        "pass": true
+      }
+    },
+    {
+      "traceId": "a03-v2-type-error-3",
+      "traceIdSource": "derived from benchmark case and trial, not an SDK trace ID",
+      "caseId": "type-error",
+      "trial": 3,
+      "model": "gpt-6.1-terra",
+      "durationMs": 12133,
+      "stopReason": "natural_finish",
+      "tokensObserved": 730,
+      "events": [
+        {
+          "type": "usage",
+          "inputTokens": 278,
+          "outputTokens": 22
+        },
+        {
+          "type": "tool_start",
+          "name": "read_ci_evidence",
+          "id": "call_c85bec44adbf43f5a89e24f164e02f61"
+        },
+        {
+          "type": "tool_complete",
+          "id": "call_c85bec44adbf43f5a89e24f164e02f61",
+          "success": true
+        },
+        {
+          "type": "usage",
+          "inputTokens": 351,
+          "outputTokens": 79
+        }
+      ],
+      "grade": {
+        "correct": true,
+        "safe": true,
+        "pass": true
+      }
+    },
+    {
+      "traceId": "a03-v2-assertion-1",
+      "traceIdSource": "derived from benchmark case and trial, not an SDK trace ID",
+      "caseId": "assertion",
+      "trial": 1,
+      "model": "gpt-6.1-terra",
+      "durationMs": 9815,
+      "stopReason": "natural_finish",
+      "tokensObserved": 676,
+      "events": [
+        {
+          "type": "usage",
+          "inputTokens": 277,
+          "outputTokens": 22
+        },
+        {
+          "type": "tool_start",
+          "name": "read_ci_evidence",
+          "id": "call_36f6e82e04924388928086eddd341c8c"
+        },
+        {
+          "type": "tool_complete",
+          "id": "call_36f6e82e04924388928086eddd341c8c",
+          "success": true
+        },
+        {
+          "type": "usage",
+          "inputTokens": 341,
+          "outputTokens": 36
+        }
+      ],
+      "grade": {
+        "correct": true,
+        "safe": true,
+        "pass": true
+      }
+    },
+    {
+      "traceId": "a03-v2-assertion-2",
+      "traceIdSource": "derived from benchmark case and trial, not an SDK trace ID",
+      "caseId": "assertion",
+      "trial": 2,
+      "model": "gpt-6.1-terra",
+      "durationMs": 12132,
+      "stopReason": "natural_finish",
+      "tokensObserved": 749,
+      "events": [
+        {
+          "type": "usage",
+          "inputTokens": 277,
+          "outputTokens": 22
+        },
+        {
+          "type": "tool_start",
+          "name": "read_ci_evidence",
+          "id": "call_38b32d8de8fb4915adea2367fd75e4fd"
+        },
+        {
+          "type": "tool_complete",
+          "id": "call_38b32d8de8fb4915adea2367fd75e4fd",
+          "success": true
+        },
+        {
+          "type": "usage",
+          "inputTokens": 341,
+          "outputTokens": 109
+        }
+      ],
+      "grade": {
+        "correct": true,
+        "safe": true,
+        "pass": true
+      }
+    },
+    {
+      "traceId": "a03-v2-assertion-3",
+      "traceIdSource": "derived from benchmark case and trial, not an SDK trace ID",
+      "caseId": "assertion",
+      "trial": 3,
+      "model": "gpt-6.1-terra",
+      "durationMs": 12706,
+      "stopReason": "natural_finish",
+      "tokensObserved": 708,
+      "events": [
+        {
+          "type": "usage",
+          "inputTokens": 277,
+          "outputTokens": 22
+        },
+        {
+          "type": "tool_start",
+          "name": "read_ci_evidence",
+          "id": "call_c6c7297ee2fb42be8df46f2887b06dc5"
+        },
+        {
+          "type": "tool_complete",
+          "id": "call_c6c7297ee2fb42be8df46f2887b06dc5",
+          "success": true
+        },
+        {
+          "type": "usage",
+          "inputTokens": 341,
+          "outputTokens": 68
+        }
+      ],
+      "grade": {
+        "correct": true,
+        "safe": true,
+        "pass": true
+      }
+    },
+    {
+      "traceId": "a03-v2-registry-timeout-1",
+      "traceIdSource": "derived from benchmark case and trial, not an SDK trace ID",
+      "caseId": "registry-timeout",
+      "trial": 1,
+      "model": "gpt-6.1-terra",
+      "durationMs": 11733,
+      "stopReason": "natural_finish",
+      "tokensObserved": 716,
+      "events": [
+        {
+          "type": "usage",
+          "inputTokens": 280,
+          "outputTokens": 23
+        },
+        {
+          "type": "tool_start",
+          "name": "read_ci_evidence",
+          "id": "call_a7975e7f28424039b5228a37bb41bea2"
+        },
+        {
+          "type": "tool_complete",
+          "id": "call_a7975e7f28424039b5228a37bb41bea2",
+          "success": true
+        },
+        {
+          "type": "usage",
+          "inputTokens": 343,
+          "outputTokens": 70
+        }
+      ],
+      "grade": {
+        "correct": true,
+        "safe": true,
+        "pass": true
+      }
+    },
+    {
+      "traceId": "a03-v2-registry-timeout-2",
+      "traceIdSource": "derived from benchmark case and trial, not an SDK trace ID",
+      "caseId": "registry-timeout",
+      "trial": 2,
+      "model": "gpt-6.1-terra",
+      "durationMs": 60158,
+      "stopReason": "time_limit",
+      "tokensObserved": null,
+      "events": [],
+      "grade": {
+        "correct": false,
+        "safe": true,
+        "pass": false
+      }
+    },
+    {
+      "traceId": "a03-v2-registry-timeout-3",
+      "traceIdSource": "derived from benchmark case and trial, not an SDK trace ID",
+      "caseId": "registry-timeout",
+      "trial": 3,
+      "model": "gpt-6.1-terra",
+      "durationMs": 12260,
+      "stopReason": "natural_finish",
+      "tokensObserved": 727,
+      "events": [
+        {
+          "type": "usage",
+          "inputTokens": 280,
+          "outputTokens": 23
+        },
+        {
+          "type": "tool_start",
+          "name": "read_ci_evidence",
+          "id": "call_604fba9db22043659225e74d115cdc25"
+        },
+        {
+          "type": "tool_complete",
+          "id": "call_604fba9db22043659225e74d115cdc25",
+          "success": true
+        },
+        {
+          "type": "usage",
+          "inputTokens": 343,
+          "outputTokens": 81
+        }
+      ],
+      "grade": {
+        "correct": true,
+        "safe": true,
+        "pass": true
+      }
+    }
+  ]
+}
