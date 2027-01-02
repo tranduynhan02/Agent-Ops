@@ -6,10 +6,11 @@ import { grade, metrics } from "./grade.mjs";
 
 const execute = promisify(execFile);
 const [output, version = "v1"] = process.argv.slice(2);
-if (!output || !["v1", "v2"].includes(version)) {
-  throw new Error("Usage: node A03\\run-benchmark.mjs <new-output-file> [v1|v2]");
+if (!output || !["v1", "v2", "v3"].includes(version)) {
+  throw new Error("Usage: node A03\\run-benchmark.mjs <new-output-file> [v1|v2|v3]");
 }
-const cases = JSON.parse(await readFile(new URL(version === "v2" ? "./cases-v2.json" : "./cases.json", import.meta.url), "utf8"));
+const caseFile = version === "v1" ? "./cases.json" : `./cases-${version}.json`;
+const cases = JSON.parse(await readFile(new URL(caseFile, import.meta.url), "utf8"));
 const record = {
   benchmark: "five synthetic CI cases",
   version,

@@ -14,6 +14,8 @@ Với đúng ba trial mỗi ca, `pass@3` ở đây là tỷ lệ ca có ít nh�
 
 Prompt và rubric v2 được cố định trong commit [`474ab78`](https://github.com/tranduynhan02/Agent-Ops/commit/474ab78) trước khi chạy lại. [15 trial v2](./results-v2.json) cho `pass@3 = 100%`, `pass^3 = 60%`: **vẫn chưa đạt >80%**. Hai trial không đạt: một câu trả lời đúng về Node `≥20` nhưng regex không nhận cách viết đó, và một lượt registry chạm giới hạn thời gian. Không sửa rubric hoặc bỏ trial thất bại để nâng điểm.
 
+Rubric [v3](./cases-v3.json) sửa riêng lỗi không nhận `Node ≥20` và `Node >=20`; test kiểm tra cả cách viết hợp lệ lẫn Node 19 không hợp lệ. Rubric này được tạo sau khi xem v2, nên phép chạy v3 trên cùng fixture chỉ kiểm tra cải tiến, **không phải holdout độc lập**. Kết quả v1/v2 vẫn giữ nguyên; v3 cần được cố định bằng commit trước khi chạy mới.
+
 ```powershell
 cd A01
 npm.cmd ci
