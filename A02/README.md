@@ -25,9 +25,12 @@ node A02\run.mjs resume <duong-dan-checkpoint-moi>
 
 [`durable-run.json`](./durable-run.json) ghi lượt chạy: lỗi mô phỏng trước commit làm transaction rollback, process mới tiếp tục, sau đó retry cùng `(run_id, step_id)` không tạo bản ghi thứ hai. Report giả lập và checkpoint đều nằm trong **cùng một SQLite transaction**, khóa chính là `(run_id, step_id)`. Đây là lỗi được ném và rollback có chủ đích, không phải thử tắt máy hay kill process.
 
+[`crash-run.json`](./crash-run.json) ghi thêm hai lần host dùng `Stop-Process` theo PID của chính child demo: trước commit thì transaction rollback, còn sau commit thì retry không tạo report thứ hai. Mỗi child chỉ làm việc với SQLite tạm của bài.
+
 ```powershell
 node --test A02\durable.test.mjs
 node A02\durable-demo.mjs
+node A02\crash-demo.mjs
 ```
 
 Demo chạy bằng Node có hỗ trợ `node:sqlite` và TypeScript type stripping; test chạy với Node 26. Chưa có static type checker trong repository, nên chưa xác nhận type-check.
@@ -37,4 +40,4 @@ Demo chạy bằng Node có hỗ trợ `node:sqlite` và TypeScript type strippi
 - Checkpoint được lưu **sau** khi mỗi bước trả kết quả; nếu process mất giữa lần gọi model và lúc ghi checkpoint, lần chạy sau có thể gọi model lại. Chưa chứng minh exactly-once hoặc idempotency cho side effect thực.
 - Chưa có cơ chế khóa cho nhiều process cùng resume; demo chỉ chạy tuần tự.
 - Flow `start`/`resume` ban đầu chưa tích hợp replan hoặc SQLite; demo mới là luồng giả lập riêng, replan theo quy tắc cố định, không phải model tự lập kế hoạch.
-- Idempotency chỉ được chứng minh cho report giả lập nằm cùng transaction SQLite, không bao trùm model call, filesystem hay dịch vụ bên ngoài. Chưa thử kill/crash thực; không khẳng định exactly-once cho side effect thực.
+- Idempotency chỉ được chứng minh cho report giả lập nằm cùng transaction SQLite, không bao trùm model call, filesystem hay dịch vụ bên ngoài; không khẳng định exactly-once cho side effect thực hoặc khi mất điện.

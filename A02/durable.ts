@@ -5,6 +5,22 @@ type StepStatus = "pending" | "done" | "failed";
 type Step = { id: StepId; status: StepStatus; done_when: "ci_evidence" | "report_saved" };
 type Plan = { runId: string; steps: Step[]; evidence: string | null };
 
+function isPlan(value: unknown): value is Plan {
+  if (!value || typeof value !== "object" || !("runId" in value) || typeof value.runId !== "string" ||
+      !("evidence" in value) || (value.evidence !== null && typeof value.evidence !== "string") ||
+      !("steps" in value) || !Array.isArray(value.steps)) return false;
+  const ids = new Set<string>();
+  return value.steps.every((step: unknown) => {
+    if (!step || typeof step !== "object" || !("id" in step) || typeof step.id !== "string" ||
+        !["diagnose", "collect_evidence", "write_report"].includes(step.id) || ids.has(step.id) ||
+        !("status" in step) || !["pending", "done", "failed"].some((s) => s === step.status) ||
+        !("done_when" in step) ||
+        step.done_when !== (step.id === "write_report" ? "report_saved" : "ci_evidence")) return false;
+    ids.add(step.id);
+    return true;
+  }) && ids.has("diagnose") && ids.has("write_report");
+}
+
 export function openRun(path: string) {
   const db = new DatabaseSync(path);
   db.exec(`CREATE TABLE IF NOT EXISTS plans (run_id TEXT PRIMARY KEY, state TEXT NOT NULL);
@@ -26,8 +42,8 @@ export function openRun(path: string) {
   function load(runId: string): Plan {
     const row = db.prepare("SELECT state FROM plans WHERE run_id = ?").get(runId);
     if (!row || typeof row.state !== "string") throw new Error("Run not found.");
-    const plan = JSON.parse(row.state) as Plan;
-    if (plan.runId !== runId || !Array.isArray(plan.steps)) throw new Error("Invalid plan.");
+    const plan: unknown = JSON.parse(row.state);
+    if (!isPlan(plan) || plan.runId !== runId) throw new Error("Invalid plan.");
     return plan;
   }
   function save(plan: Plan) {

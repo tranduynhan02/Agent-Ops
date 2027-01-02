@@ -1,0 +1,104 @@
+﻿{
+  "beforeExit": {
+    "code": 4294967295,
+    "signal": null
+  },
+  "afterKill": {
+    "plan": {
+      "runId": "crash-run",
+      "evidence": "npm ERR! EBADENGINE: package requires Node >=20; detected Node 18.20.8",
+      "steps": [
+        {
+          "id": "diagnose",
+          "status": "done",
+          "done_when": "ci_evidence"
+        },
+        {
+          "id": "write_report",
+          "status": "pending",
+          "done_when": "report_saved"
+        }
+      ]
+    },
+    "effects": []
+  },
+  "resumed": {
+    "plan": {
+      "runId": "crash-run",
+      "evidence": "npm ERR! EBADENGINE: package requires Node >=20; detected Node 18.20.8",
+      "steps": [
+        {
+          "id": "diagnose",
+          "status": "done",
+          "done_when": "ci_evidence"
+        },
+        {
+          "id": "write_report",
+          "status": "done",
+          "done_when": "report_saved"
+        }
+      ]
+    },
+    "effects": [
+      {
+        "run_id": "crash-run",
+        "step_id": "write_report",
+        "report": "Synthetic CI uses Node 18 while package requires Node >=20."
+      }
+    ]
+  },
+  "afterExit": {
+    "code": 4294967295,
+    "signal": null
+  },
+  "afterCommitKill": {
+    "plan": {
+      "runId": "after-run",
+      "evidence": "npm ERR! EBADENGINE: package requires Node >=20; detected Node 18.20.8",
+      "steps": [
+        {
+          "id": "diagnose",
+          "status": "done",
+          "done_when": "ci_evidence"
+        },
+        {
+          "id": "write_report",
+          "status": "done",
+          "done_when": "report_saved"
+        }
+      ]
+    },
+    "effects": [
+      {
+        "run_id": "after-run",
+        "step_id": "write_report",
+        "report": "Synthetic CI uses Node 18 while package requires Node >=20."
+      }
+    ]
+  },
+  "afterRetry": {
+    "plan": {
+      "runId": "after-run",
+      "evidence": "npm ERR! EBADENGINE: package requires Node >=20; detected Node 18.20.8",
+      "steps": [
+        {
+          "id": "diagnose",
+          "status": "done",
+          "done_when": "ci_evidence"
+        },
+        {
+          "id": "write_report",
+          "status": "done",
+          "done_when": "report_saved"
+        }
+      ]
+    },
+    "effects": [
+      {
+        "run_id": "after-run",
+        "step_id": "write_report",
+        "report": "Synthetic CI uses Node 18 while package requires Node >=20."
+      }
+    ]
+  }
+}

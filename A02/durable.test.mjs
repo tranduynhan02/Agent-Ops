@@ -4,6 +4,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { execFileSync } from "node:child_process";
+import { DatabaseSync } from "node:sqlite";
 import { openRun } from "./durable.ts";
 
 test("replans failed diagnosis, resumes and commits a synthetic effect only once", async () => {
@@ -31,6 +32,26 @@ test("replans failed diagnosis, resumes and commits a synthetic effect only once
     const resumed = run.inspect("demo-run");
     assert.equal(resumed.effects.length, 1);
     assert.equal(resumed.plan.steps.find((step) => step.id === "write_report").status, "done");
+  } finally {
+    run.close();
+    await rm(dir, { recursive: true });
+  }
+});
+
+test("refuses a checkpoint with an invalid done_when", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "aim-durable-invalid-"));
+  const path = join(dir, "run.sqlite");
+  let run = openRun(path);
+  try {
+    run.init("bad-run");
+    const plan = run.inspect("bad-run").plan;
+    run.close();
+    plan.steps[0].done_when = "unverified";
+    const db = new DatabaseSync(path);
+    db.prepare("UPDATE plans SET state = ? WHERE run_id = ?").run(JSON.stringify(plan), "bad-run");
+    db.close();
+    run = openRun(path);
+    assert.throws(() => run.inspect("bad-run"), /Invalid plan/);
   } finally {
     run.close();
     await rm(dir, { recursive: true });
