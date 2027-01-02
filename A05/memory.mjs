@@ -9,8 +9,10 @@ export function memoryStore(path, scope) {
   async function load() {
     const records = JSON.parse(await readFile(path, "utf8"));
     if (!Array.isArray(records) || records.some((r) =>
+      !r || typeof r !== "object" || Object.keys(r).sort().join(",") !== "date,key,scope,source,value" ||
       !scopes.includes(r.scope) || r.key !== "ci_runtime" || !values.includes(r.value) ||
-      !sources.includes(r.source) || !/^\d{4}-\d{2}-\d{2}$/.test(r.date))) {
+      !sources.includes(r.source) || typeof r.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(r.date)) ||
+      new Set(records.map((r) => `${r.scope}:${r.key}`)).size !== records.length) {
       throw new Error("Invalid memory store.");
     }
     return records;

@@ -28,6 +28,8 @@ test("memory updates within scope, persists across instances and rejects arbitra
     await assert.rejects(a.update("secret-example", "synthetic-ci", "2027-01-02"), /allowed synthetic/);
     await assert.rejects(a.update("node20", "untrusted", "2027-01-02"), /allowed synthetic/);
     assert.throws(() => memoryStore(path, "unknown"), /scope/);
+    await writeFile(path, JSON.stringify([{ scope: "tenant-a", key: "ci_runtime", value: "node20", source: "synthetic-ci", date: "2027-01-02", extra: "unexpected" }]));
+    await assert.rejects(a.read(), /Invalid memory store/);
   } finally {
     await rm(dir, { recursive: true });
   }
