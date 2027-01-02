@@ -17,7 +17,13 @@
 
 Người học đã chọn bài gỡ lỗi CI **giả lập**, tối đa 15 bước, 60 giây và 8.000 token mỗi lượt; ngưỡng thực hành `pass^3 > 80%`, không mặc định là ngưỡng mentor. Được dùng Copilot hiện có và quota của nó, không tự mở API trả phí. Không chạy CI thật hoặc thay đổi tài nguyên bên ngoài. Chỉ nộp từng checkpoint và đánh Đạt các mục có đủ evidence; mentor xác nhận riêng.
 
-Tại thời điểm kiểm tra, SDK Copilot cài cục bộ khởi động được nhưng báo chưa xác thực, dù VS Code đã đăng nhập. Tài liệu SDK mô tả `maxToolTurns` và giới hạn AI Credits mềm, chưa xác minh có thể áp đặt trần 8.000 token cứng. Không coi token ước lượng hoặc test giả lập là số đo/thực thi agent thật; nếu không thực thi được phải giữ trạng thái tương ứng chưa hoàn tất.
+Ngày 2027-01-02: SDK cục bộ đã được xác thực và chạy Copilot thật trên fixture. `maxToolTurns` là số model turn, không phải số tool call; 8.000 token chỉ được giám sát sau model call, chưa phải hard cap.
+
+Trạng thái trên AIM sau khi tải lại: A01–A04 đã được mentor đánh dấu xong; A05–A08 đã nộp, chờ mentor. DoD 2–4 được mentor xác nhận, 6–7 chờ xác nhận; các mục 1, 5, 8–14 đang Một phần. Module **chưa hoàn thành**.
+
+Ngày 2 có [A05](./A05/README.md) (đo input token và memory fixture), [A06](./A06/README.md) (guard và gate demo), [A07](./A07/README.md) (subagent và xác minh độc lập) và [A08](./A08/README.md) (trace và phân loại lỗi). Các giới hạn cụ thể được ghi trong từng bài và trên AIM; phê duyệt người thật chưa được mô phỏng thành công thật, memory chỉ là file tạm giả lập.
+
+Việc còn lại để đáp ứng DoD và gate: bổ sung/kiểm chứng stop reasons và budget; tích hợp guard/gate; so sánh autonomy với workflow; compaction/context cache; typed plan/replan, reflection có giới hạn và checkpoint/idempotency; memory dài hạn phân quyền thật. `pass^3` hiện 60%, chưa vượt 80%; cần đánh giá tiếp với rubric và bộ dữ liệu được cố định trước, không sửa kết quả cũ. Không suy rằng được mentor duyệt các checkpoint đồng nghĩa đã qua module.
 
 Trạng thái ngày 2026-12-29: đã đọc được checklist [G4](https://aim-training-tan.vercel.app/dod?m=m4) và [G5](https://aim-training-tan.vercel.app/dod?m=m5); chi tiết các checkpoint trong Lộ trình vẫn cần đối chiếu sau khi người học được mở phần tương ứng. Đây là kế hoạch, không phải kết quả đã thực hiện hoặc cam kết sẽ đạt.
 
