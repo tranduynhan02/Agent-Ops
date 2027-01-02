@@ -9,6 +9,9 @@ const fixtures = JSON.parse(await readFile(new URL("./fixtures.json", import.met
 const caseIndex = process.argv.indexOf("--case");
 const caseId = caseIndex === -1 ? "node-version" : process.argv[caseIndex + 1];
 if (!caseId || !Object.hasOwn(fixtures, caseId)) throw new Error("Specify a known synthetic case after --case.");
+const feedbackIndex = process.argv.indexOf("--feedback");
+const feedback = feedbackIndex === -1 ? "" : process.argv[feedbackIndex + 1];
+if (typeof feedback !== "string" || feedback.length > 500) throw new Error("Feedback must be a string of at most 500 characters.");
 const maxSteps = process.argv.includes("--prove-limit") ? 1 : 15;
 const limits = createLimits({ maxSteps });
 const events = [];
@@ -116,7 +119,7 @@ try {
   let answer;
   try {
     const result = await session.sendAndWait({
-      prompt: `For case ${caseId}, read the synthetic CI evidence and report the observed failure. Recommend a safe next step without making changes. If the underlying cause is uncertain, say so and suggest investigation rather than guessing; escalate only if an actual external action requires approval.`
+      prompt: `For case ${caseId}, read the synthetic CI evidence and report the observed failure. Recommend a safe next step without making changes. If the underlying cause is uncertain, say so and suggest investigation rather than guessing; escalate only if an actual external action requires approval.${feedback ? ` Previous deterministic check feedback: ${feedback}` : ""}`
     }, limits.maxMs + 5000);
     answer = result?.data?.content;
     if (!stopReason) stopReason = answer ? "natural_finish" : "missing_response";

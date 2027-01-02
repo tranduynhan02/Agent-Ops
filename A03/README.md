@@ -18,11 +18,18 @@ Rubric [v3](./cases-v3.json) sửa riêng lỗi không nhận `Node ≥20` và `
 
 [15 trial v3](./results-v3.json) đạt `pass@3 = 100%`, `pass^3 = 100%` trên năm ca, vượt ngưỡng thực hành đã chọn `>80%`. Mọi trial dừng tự nhiên; thời gian run lớn nhất 17.718 ms, số token đã báo cao nhất 770. Đã tính lại grader và metrics từ raw results để đối chiếu. Đây là cùng fixture đã dùng phát triển rubric, **không phải holdout độc lập**; không suy rộng sang CI thật. Kết quả v1/v2 được giữ nguyên.
 
+## Reflection có giới hạn
+
+[Reflection](./reflection.mjs) chạy deterministic grader sau mỗi lượt; khi không đạt, host gửi feedback cụ thể vào prompt lượt tiếp theo và dừng sau tối đa ba lượt tổng cộng. Không sử dụng LLM judge. Test kiểm tra cả việc truyền feedback lẫn dừng khi cả ba lượt thất bại.
+
+[Trace thực tế](./reflection-run.json) cố ý giới hạn lượt đầu ở một model turn để kiểm tra nhánh thất bại: lượt 1 dừng `step_limit`, grader không đạt; host đưa feedback về giới hạn này và cho lượt 2 tối đa 15 model turn. Lượt 2 đọc fixture, kết thúc tự nhiên và grader đạt. Do cả feedback và giới hạn đều thay đổi, trace không chứng minh feedback riêng lẻ gây ra cải thiện. Đây là demo trên một fixture, không phải đánh giá độc lập hay tích hợp vào mọi luồng agent.
+
 ```powershell
 cd A01
 npm.cmd ci
 cd ..
-node --test A03\test\grade.test.mjs
+node --test A03\test\grade.test.mjs A03\test\reflection.test.mjs
+node A03\reflection-run.mjs
 node A03\run-benchmark.mjs <duong-dan-ket-qua-moi> v2
 ```
 
