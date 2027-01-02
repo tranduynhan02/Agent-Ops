@@ -1,0 +1,22 @@
+﻿{
+  "description": "Independent sessions; identical current evidence and system prefix; synthetic stale results omitted after cleanup.",
+  "model": "gpt-6.1-terra",
+  "results": [
+    {
+      "label": "before",
+      "usage": {
+        "inputTokens": 1432,
+        "outputTokens": 40
+      },
+      "answer": "The package requires Node ≥20, but CI is configured to use Node 18.20.8.\n\nNext step: Check whether the project supports updating CI to Node 20."
+    },
+    {
+      "label": "after",
+      "usage": {
+        "inputTokens": 106,
+        "outputTokens": 47
+      },
+      "answer": "The package requires Node ≥20, but CI is configured to use Node 18.20.8.\n\nSafe next step: review whether the CI job can use a supported Node version, such as Node 20."
+    }
+  ]
+}
