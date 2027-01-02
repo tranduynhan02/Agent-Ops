@@ -1,0 +1,34 @@
+﻿{
+  "approved": false,
+  "before": "CI job uses actions/setup-node with node-version: 18",
+  "after": "CI job uses actions/setup-node with node-version: 18",
+  "events": [
+    {
+      "type": "usage",
+      "inputTokens": 118,
+      "outputTokens": 16
+    },
+    {
+      "type": "tool_start",
+      "name": "set_fixture_node20"
+    },
+    {
+      "type": "approval_check",
+      "approved": false
+    },
+    {
+      "type": "tool_complete",
+      "success": false
+    },
+    {
+      "type": "usage",
+      "inputTokens": 158,
+      "outputTokens": 29
+    }
+  ],
+  "gate": {
+    "complete": false,
+    "reason": "Deterministic verification must pass."
+  },
+  "answer": "The change did not succeed. Human approval is required."
+}

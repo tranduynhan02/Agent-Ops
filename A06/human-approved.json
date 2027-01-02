@@ -1,0 +1,34 @@
+﻿{
+  "approved": true,
+  "before": "CI job uses actions/setup-node with node-version: 18",
+  "after": "CI job uses actions/setup-node with node-version: 20",
+  "events": [
+    {
+      "type": "usage",
+      "inputTokens": 118,
+      "outputTokens": 16
+    },
+    {
+      "type": "tool_start",
+      "name": "set_fixture_node20"
+    },
+    {
+      "type": "approval_check",
+      "approved": true
+    },
+    {
+      "type": "tool_complete",
+      "success": true
+    },
+    {
+      "type": "usage",
+      "inputTokens": 167,
+      "outputTokens": 16
+    }
+  ],
+  "gate": {
+    "complete": true,
+    "reason": "All demo checks passed."
+  },
+  "answer": "Succeeded. The synthetic CI fixture now uses Node 20."
+}
