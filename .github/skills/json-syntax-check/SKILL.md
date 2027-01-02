@@ -1,6 +1,8 @@
 ---
 name: json-syntax-check
 description: Check whether a specified local JSON file is syntactically valid using the bundled read-only script. Use when asked to validate JSON syntax in an existing file; do not use for schema validation, editing JSON, or checking remote URLs.
+metadata:
+  version: "0.1.0"
 ---
 
 # JSON syntax check
