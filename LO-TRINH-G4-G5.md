@@ -19,14 +19,15 @@ Người học đã chọn bài gỡ lỗi CI **giả lập**, tối đa 15 bư�
 
 Ngày 2027-01-02: SDK cục bộ đã được xác thực và chạy Copilot thật trên fixture. `maxToolTurns` là số model turn, không phải số tool call; 8.000 token chỉ được giám sát sau model call, chưa phải hard cap.
 
-Trạng thái trên AIM ngày 2027-01-02: A01–A04 đã được mentor đánh dấu xong; A05–A08 đã nộp, chờ mentor. DoD 2–4 được mentor xác nhận; 5–7, 11, 12 và 14 tự đánh Đạt, đang chờ mentor xác nhận; 1, 8–10 và 13 đang Một phần. Module **chưa hoàn thành**.
+Trạng thái trên AIM ngày 2027-01-02: A01–A04 đã được mentor đánh dấu xong; A05–A08 đã nộp, chờ mentor. DoD 2–4 được mentor xác nhận; các mục 1 và 5–14 hiển thị Đạt, chờ mentor xác nhận. Người học chọn giữ trạng thái đó cho mục 1, 8–10 dù evidence còn giới hạn như ghi chú trên AIM và bên dưới. Module **chưa hoàn thành**.
 
-Ngày 2 có [A05](./A05/README.md) (đo input token và memory fixture), [A06](./A06/README.md) (guard, gate và thao tác fixture được người dùng duyệt), [A07](./A07/README.md) (subagent và xác minh độc lập) và [A08](./A08/README.md) (trace và phân loại lỗi). Quyết định duyệt được host truyền thủ công, chưa ràng buộc UI với process; memory chỉ là file tạm giả lập. Các giới hạn khác được ghi trong từng bài và trên AIM.
+Ngày 2 có [A05](./A05/README.md) (đo input token và memory fixture), [A06](./A06/README.md) (guard, gate và thao tác fixture được người dùng duyệt), [A07](./A07/README.md) (subagent và xác minh độc lập) và [A08](./A08/README.md) (trace và phân loại lỗi). Quyết định duyệt được host truyền thủ công, chưa ràng buộc UI với process; memory SQLite là fixture cục bộ giả lập. Các giới hạn khác được ghi trong từng bài và trên AIM.
 
 Các bổ sung đã push:
 - [A03 v3](https://github.com/tranduynhan02/Agent-Ops/tree/aa69dd3/A03): 15 trial, `pass@3 = 100%` và `pass^3 = 100%` trên năm ca, vượt ngưỡng thực hành `>80%`. Rubric được cố định trước lượt chạy v3 nhưng điều chỉnh sau khi xem v2 và dùng lại cùng fixture; đây không phải holdout.
 - [A02](https://github.com/tranduynhan02/Agent-Ops/tree/f60c0c3/A02): plan TypeScript, replan theo quy tắc và demo checkpoint/idempotency trong cùng SQLite transaction. Đã dừng child trước và sau commit rồi resume/retry; chưa chứng minh exactly-once cho side effect ngoài SQLite hoặc mất điện, chưa chạy static TypeScript type checker.
 - [A03 reflection](https://github.com/tranduynhan02/Agent-Ops/tree/4895343/A03): deterministic grader, feedback và tối đa ba lượt; trace thật có lượt đầu cố ý giới hạn rồi lượt sau đạt. Không dùng LLM judge; cả feedback và giới hạn đều thay đổi nên không quy nguyên nhân cải thiện riêng cho feedback.
+- [A05 SQLite memory](https://github.com/tranduynhan02/Agent-Ops/tree/0563700/A05): tool lưu dữ liệu fixture theo user giả lập, có nguồn/ngày và update theo key; process khác đọc lại database được giữ cục bộ. Chỉ nhận giá trị allowlist, không nhận credential qua API demo; không có xác thực hay cô lập tenant production.
 
 Việc còn lại: kiểm chứng đầy đủ stop reasons và budget; tích hợp guard/gate; chứng minh lợi ích agent so với workflow cố định; compaction và prompt cache; memory dài hạn phân quyền thật. Trần token hiện là giám sát sau model call, không phải hard cap; phép đo A05 là hai session riêng với nội dung prompt khác, chưa chứng minh auto-compaction hay cache hit. Không suy rằng các demo hoặc việc mentor duyệt từng checkpoint đồng nghĩa đã qua module.
 
