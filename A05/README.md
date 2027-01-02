@@ -25,6 +25,20 @@ node A05\memory-demo.mjs
 
 [`memory-run.json`](./memory-run.json) ghi một lượt Copilot thực gọi `update_fixture_memory`: lưu `node18`, nguồn `synthetic-ci`, ngày `2027-01-02`; host đọc lại đúng scope, scope còn lại rỗng. Test kiểm tra ghi đè cùng key thay vì append, đọc lại từ process mới, cô lập hai scope và từ chối các giá trị/nguồn không nằm trong danh sách fixture. Scope do host chọn, không phải tham số model.
 
-Store là ví dụ file đơn, chỉ chấp nhận hai giá trị cố định, nguồn cố định và scope giả lập, nên API demo không nhận nội dung tùy ý hoặc credential. File tạm bị xóa sau demo; chưa có xác thực tenant thực, locking, atomic write, hoặc lưu production dài hạn. Không dùng cho dữ liệu thật.
+Store đầu tiên là ví dụ file đơn, chỉ chấp nhận hai giá trị cố định, nguồn cố định và scope giả lập. File tạm của demo đầu tiên bị xóa sau khi chạy.
+
+## Memory SQLite cục bộ
+
+Theo lựa chọn của người học, [`sqlite-memory.mjs`](./sqlite-memory.mjs) lưu fixture trong SQLite qua nhiều lần chạy. Khóa `(scope, key)` và `ON CONFLICT` cập nhật thay vì thêm bản ghi cùng key; scope `user-a`/`user-b` do host chọn, nguồn cố định và ngày UTC do host tạo. Tool chỉ nhận `node18` hoặc `node20`; các cột có ràng buộc SQLite, không nhận nội dung tùy ý hoặc credential qua API demo.
+
+[`sqlite-memory-run.json`](./sqlite-memory-run.json) ghi lượt Copilot thực gọi tool lưu `node20` cho `user-a`, sau đó process khác đọc lại và thấy `user-b` rỗng. Test tạo hai scope, cập nhật một scope, kiểm tra chỉ có hai bản ghi và từ chối giá trị ngoài allowlist. Database `fixture-memory.sqlite` được giữ cục bộ giữa các lần chạy và được gitignore; không đưa database lên GitHub.
+
+Đây chỉ là fixture cục bộ: scope không gắn với danh tính xác thực, không bảo vệ tenant thật trước người có quyền truy cập file, và không phải dịch vụ memory production. Không đưa dữ liệu thật vào demo.
+
+```powershell
+node --test A05\sqlite-memory.test.mjs
+node A05\sqlite-memory-demo.mjs
+node A05\sqlite-memory-demo.mjs --read-back
+```
 
 Trần token 8.000 chưa phải hard cap. Chưa chứng minh nạp tool theo nhu cầu, tự động compaction ở 70–80% cửa sổ context hay cache hit; không tự đánh đạt DoD 10 từ phép thử này.

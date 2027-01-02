@@ -1,0 +1,37 @@
+{
+  "events": [
+    {
+      "type": "usage",
+      "inputTokens": 3643,
+      "outputTokens": 20
+    },
+    {
+      "type": "tool_start",
+      "name": "update_fixture_memory"
+    },
+    {
+      "type": "memory_updated",
+      "value": "node20"
+    },
+    {
+      "type": "tool_complete",
+      "success": true
+    },
+    {
+      "type": "usage",
+      "inputTokens": 3706,
+      "outputTokens": 9
+    }
+  ],
+  "readBack": {
+    "userA": {
+      "scope": "user-a",
+      "key": "ci_runtime",
+      "value": "node20",
+      "source": "synthetic-ci",
+      "date": "2027-01-02"
+    },
+    "userB": null
+  },
+  "answer": "Saved `node20`."
+}
