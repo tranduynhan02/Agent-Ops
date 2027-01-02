@@ -42,12 +42,14 @@ try {
           usage.push({ inputTokens: event.data.inputTokens, outputTokens: event.data.outputTokens });
         }
       });
-      const timer = setTimeout(() => { void session.abort(); }, 60000);
+      let abortPromise;
+      const timer = setTimeout(() => { abortPromise = session.abort(); }, 60000);
       let response;
       try {
         response = await session.sendAndWait({ prompt }, 65000);
       } finally {
         clearTimeout(timer);
+        if (abortPromise) await abortPromise;
       }
       const answer = response?.data?.content;
       if (!answer || usage.length !== 1 || !Number.isFinite(usage[0].inputTokens) || !Number.isFinite(usage[0].outputTokens)) {

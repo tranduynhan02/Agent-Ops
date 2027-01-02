@@ -17,6 +17,14 @@ Quyết định được giữ ngoài hội thoại: chỉ sử dụng fixture c
 
 ```powershell
 node A05\measure.mjs
+node --test A05\memory.test.mjs
+node A05\memory-demo.mjs
 ```
 
-Trần token 8.000 chưa phải hard cap. Chưa chứng minh nạp tool theo nhu cầu, tự động compaction ở 70–80% cửa sổ context hay cache hit. Chưa có tool lưu long-term memory phân scope; không tự đánh đạt DoD 10/13 từ phép thử này.
+## Memory qua tool
+
+[`memory-run.json`](./memory-run.json) ghi một lượt Copilot thực gọi `update_fixture_memory`: lưu `node18`, nguồn `synthetic-ci`, ngày `2027-01-02`; host đọc lại đúng scope, scope còn lại rỗng. Test kiểm tra ghi đè cùng key thay vì append, đọc lại từ process mới, cô lập hai scope và từ chối các giá trị/nguồn không nằm trong danh sách fixture. Scope do host chọn, không phải tham số model.
+
+Store là ví dụ file đơn, chỉ chấp nhận hai giá trị cố định, nguồn cố định và scope giả lập, nên API demo không nhận nội dung tùy ý hoặc credential. File tạm bị xóa sau demo; chưa có xác thực tenant thực, locking, atomic write, hoặc lưu production dài hạn. Không dùng cho dữ liệu thật.
+
+Trần token 8.000 chưa phải hard cap. Chưa chứng minh nạp tool theo nhu cầu, tự động compaction ở 70–80% cửa sổ context hay cache hit; không tự đánh đạt DoD 10 từ phép thử này.
