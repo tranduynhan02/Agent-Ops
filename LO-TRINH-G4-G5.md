@@ -19,9 +19,9 @@ Người học đã chọn bài gỡ lỗi CI **giả lập**, tối đa 15 bư�
 
 Ngày 2027-01-02: SDK cục bộ đã được xác thực và chạy Copilot thật trên fixture. `maxToolTurns` là số model turn, không phải số tool call; 8.000 token chỉ được giám sát sau model call, chưa phải hard cap.
 
-Trạng thái trên AIM sau khi tải lại: A01–A04 đã được mentor đánh dấu xong; A05–A08 đã nộp, chờ mentor. DoD 2–4 được mentor xác nhận, 6–7 chờ xác nhận; các mục 1, 5, 8–14 đang Một phần. Module **chưa hoàn thành**.
+Trạng thái trên AIM: A01–A04 đã được mentor đánh dấu xong; A05–A08 đã nộp, chờ mentor. DoD 2–4 được mentor xác nhận, 5–7 chờ xác nhận; các mục 1 và 8–14 đang Một phần. Module **chưa hoàn thành**.
 
-Ngày 2 có [A05](./A05/README.md) (đo input token và memory fixture), [A06](./A06/README.md) (guard và gate demo), [A07](./A07/README.md) (subagent và xác minh độc lập) và [A08](./A08/README.md) (trace và phân loại lỗi). Các giới hạn cụ thể được ghi trong từng bài và trên AIM; phê duyệt người thật chưa được mô phỏng thành công thật, memory chỉ là file tạm giả lập.
+Ngày 2 có [A05](./A05/README.md) (đo input token và memory fixture), [A06](./A06/README.md) (guard, gate và thao tác fixture được người dùng duyệt), [A07](./A07/README.md) (subagent và xác minh độc lập) và [A08](./A08/README.md) (trace và phân loại lỗi). Quyết định duyệt được host truyền thủ công, chưa ràng buộc UI với process; memory chỉ là file tạm giả lập. Các giới hạn khác được ghi trong từng bài và trên AIM.
 
 Việc còn lại để đáp ứng DoD và gate: bổ sung/kiểm chứng stop reasons và budget; tích hợp guard/gate; so sánh autonomy với workflow; compaction/context cache; typed plan/replan, reflection có giới hạn và checkpoint/idempotency; memory dài hạn phân quyền thật. `pass^3` hiện 60%, chưa vượt 80%; cần đánh giá tiếp với rubric và bộ dữ liệu được cố định trước, không sửa kết quả cũ. Không suy rằng được mentor duyệt các checkpoint đồng nghĩa đã qua module.
 
